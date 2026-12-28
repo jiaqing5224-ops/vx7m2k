@@ -1,4 +1,4 @@
-const CACHE = "cishu-pwa-v2";
+const CACHE = "cishu-pwa-v3";
 const INDEX = "./index.html";
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", INDEX])).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("cishu-pwa") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
