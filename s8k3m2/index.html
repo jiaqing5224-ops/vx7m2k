@@ -903,6 +903,11 @@ html[data-theme="mo"] .jl-node circle + text{fill:#14181A}
 .st-node.dim circle,.st-node.dim text{opacity:1}
 .st-edge.dim{opacity:.1}
 
+
+/* ---------- 可视化学习系列 · 账号水印（与词枢统一） ---------- */
+.wm{position:fixed;right:14px;bottom:10px;z-index:40;pointer-events:none;-webkit-user-select:none;user-select:none;max-width:calc(100vw - 28px);padding:4px 11px;border-radius:999px;font-family:var(--f-sans);font-size:11px;line-height:1.5;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink3);background:var(--paper);border:1px solid var(--line);opacity:.88}
+.wm-short{display:none}
+@media (max-width:640px){.wm{right:8px;bottom:7px;font-size:10px;padding:3px 9px;letter-spacing:0;max-width:calc(100vw - 16px)}.wm-long{display:none}.wm-short{display:inline}}
 </style>
 </head>
 <body>
@@ -2738,6 +2743,7 @@ VIEWS.study = function () {
 })();
 
 </script>
+<div class="wm" id="wm"><span class="wm-long">© 2026 易枢 · 素枢 · 小红书 @JQen（小红书号 492493208）</span><span class="wm-short">© 素枢 · @JQen · 小红书号 492493208</span></div>
 
 <script>
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(function () {}); }
