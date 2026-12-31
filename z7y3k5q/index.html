@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="语织 · 英语语法认知系统：16 时态时间轴、句子成分、三大从句、非谓语、十大词类、九类状语、错例本，离线可用。">
+<title>语织 · 英语语法认知系统 v1.0</title>
+<meta name="theme-color" content="#FBFAF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="语织">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+--paper:#FBFAF6;--paper2:#F5F2E9;--card:#FFFFFF;--card2:#F4F2EA;
+--ink:#1B2430;--ink2:#44505E;--ink3:#7C8794;
+--pri:#1F3A5F;--pri2:#142843;--pri-soft:#E2EAF4;
+--yellow:#FFD84D;--yellow-soft:#FFF4C2;--yellow-line:#E3C31F;
+--red:#D64541;--red-soft:#FBE3E1;
+--green:#2F7A5B;--green-soft:#DFF0E7;
+--line:#DADFE3;--line2:#B6C0CB;
+--mono:ui-monospace,"SFMono-Regular","JetBrains Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+--sh:3px 3px 0 rgba(31,58,95,.13);
+--sh-s:2px 2px 0 rgba(31,58,95,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100.0%}
+body{
+background-color:var(--paper);
+background-image:linear-gradient(rgba(31,58,95,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,58,95,.06) 1px,transparent 1px);
+background-size:24px 24px;
+color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.75;
+overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit}
+input{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.mono{font-family:var(--mono)}
+.mark{background:linear-gradient(180deg,transparent 52%,var(--yellow) 52%);padding:0 2px}
+.rd{color:var(--red)}
+.gn{color:var(--green)}
+.muted{color:var(--ink3)}
+.small{font-size:13px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1.5px solid var(--pri)}
+.top-in{max-width:1200px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;flex:0 0 auto;padding-bottom:8px;border:0;background:transparent}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand b{font-size:22px;letter-spacing:3px;color:var(--pri);font-weight:900;line-height:1}
+.brand i{font-style:normal;font-size:11.5px;letter-spacing:1px;color:var(--ink3);white-space:nowrap}
+.nav{display:flex;gap:2px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.nav::-webkit-scrollbar{display:none}
+.nav button{border:0;background:transparent;padding:6px 10px;border-radius:8px;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap;flex:0 0 auto;font-weight:600}
+.nav button:hover{background:var(--pri-soft);color:var(--ink)}
+.nav button.on{background:var(--pri);color:#fff}
+.top-act{display:flex;gap:6px;align-items:center;flex:0 0 auto;padding-bottom:8px}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--pri);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;color:var(--pri);padding:0}
+.icon-btn:hover{background:var(--yellow);color:var(--pri)}
+.icon-btn svg{width:17px;height:17px}
+
+/* ---------- generic ---------- */
+.page{padding:24px 0 110px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--pri);margin:0 0 6px;text-transform:uppercase;font-weight:700}
+.eyebrow:before{content:"";display:inline-block;width:18px;height:8px;background:var(--yellow);margin-right:8px;vertical-align:-1px}
+.h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:1px;margin:0 0 8px;color:var(--ink)}
+.h2{font-size:20px;font-weight:800;letter-spacing:.5px;margin:0 0 8px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.h2:before{content:"";display:inline-block;width:5px;height:20px;background:var(--pri);border-radius:2px}
+.lead{color:var(--ink2);font-size:15px;margin:0 0 18px;max-width:48em}
+.sect{margin-top:30px}
+.sect-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.sect-h h2{margin:0}
+.sect-h span{font-size:12.5px;color:var(--ink3)}
+.card{background:var(--card);border:1.5px solid var(--pri);border-radius:12px;padding:16px 18px;box-shadow:var(--sh)}
+.card.soft{border-color:var(--line2);box-shadow:var(--sh-s)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--pri);background:var(--card);border-radius:8px;padding:6px 13px;font-size:13.5px;cursor:pointer;color:var(--pri);white-space:nowrap;font-weight:700;box-shadow:var(--sh-s)}
+.btn:hover{background:var(--pri-soft)}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri2)}
+.btn.yel{background:var(--yellow);border-color:var(--pri);color:var(--ink)}
+.btn.yel:hover{background:#FFE478}
+.btn.on{background:var(--yellow);border-color:var(--pri);color:var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:none}
+.btn.sm{padding:3px 9px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.chip{border:1.5px solid var(--line2);background:var(--card);border-radius:8px;padding:5px 12px;font-size:13.5px;cursor:pointer;color:var(--ink2);white-space:nowrap;font-weight:600}
+.chip:hover{border-color:var(--pri);color:var(--pri)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip .n{opacity:.65;font-size:11.5px;margin-left:4px;font-family:var(--mono)}
+.tag{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;line-height:20px;background:var(--pri-soft);color:var(--pri);font-weight:700;white-space:nowrap}
+.tag.y{background:var(--yellow-soft);color:#6A5200}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.tag.g{background:var(--green-soft);color:var(--green)}
+mark{background:var(--yellow);color:var(--ink);border-radius:3px;padding:0 2px}
+.bar{height:8px;border-radius:4px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100.0%;background:repeating-linear-gradient(135deg,var(--pri) 0 8px,var(--pri2) 8px 16px)}
+.flash{animation:flash 1.4s ease-out 1;scroll-margin-top:90px}
+.sent-card.guess .token-notes li:not(.open){display:none}
+.errcard .bad,.errcard .good{font-family:var(--mono);font-size:13.5px;margin:0;line-height:1.55;word-break:break-word}
+.errcard .bad{color:var(--red);font-weight:700}
+.errcard .good{color:var(--green);font-weight:700}
+.errcard .bad:before{content:"\2717  ";font-weight:900}
+.errcard .good:before{content:"\2713  ";font-weight:900}
+.errcard .why{margin:5px 0 0;font-size:13px;color:var(--ink2);line-height:1.6}
+.errcard .why b{color:var(--pri)}
+.pat .pf small{display:block;font-weight:600;opacity:.78;font-size:10.5px}
+.tok{font-family:var(--sans)}
+@keyframes flash{0%{outline:4px solid var(--yellow);outline-offset:2px}100.0%{outline:4px solid transparent;outline-offset:2px}}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:18px 0 8px}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--ink3);margin:0 0 6px;font-weight:700}
+.hero .big{font-size:clamp(58px,11vw,104px);font-weight:900;line-height:1;letter-spacing:.06em;color:var(--pri);margin:0}
+.hero .big em{font-style:normal;background:linear-gradient(180deg,transparent 72%,var(--yellow) 72%)}
+.hero .sub{font-size:17px;font-weight:700;color:var(--ink);margin:12px 0 6px;letter-spacing:.5px}
+.hero .desc{color:var(--ink2);font-size:14.5px;margin:0;max-width:34em}
+.miniweave{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:5px;background:var(--card);border:1.5px solid var(--pri);border-radius:12px;padding:14px;box-shadow:var(--sh);max-width:420px;width:100.0%;margin-left:auto}
+.miniweave span{font-family:var(--mono);font-size:10.5px;color:var(--ink3);text-align:center;line-height:1.2}
+.miniweave span.rn{text-align:right;padding-right:4px;color:var(--pri);font-weight:700}
+.miniweave i{display:block;height:22px;border:1px solid var(--line2);border-radius:4px;background:var(--paper)}
+.miniweave i.a{background:var(--pri)}
+.miniweave i.b{background:var(--yellow);border-color:var(--yellow-line)}
+.miniweave i.c{background:var(--pri-soft)}
+.weave-cap{font-size:11.5px;color:var(--ink3);text-align:right;margin-top:6px;max-width:420px;margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:22px 0 6px}
+.stat{background:var(--card);border:1.5px solid var(--pri);border-radius:10px;padding:11px 12px 9px;box-shadow:var(--sh-s);cursor:pointer;text-align:left}
+.stat:hover{background:var(--yellow-soft)}
+.stat b{display:block;font-family:var(--mono);font-size:25px;line-height:1.1;color:var(--pri);font-weight:800}
+.stat span{font-size:12.5px;color:var(--ink2);font-weight:600}
+.layers{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--pri);border-radius:12px;padding:13px 16px;cursor:pointer;text-align:left;box-shadow:var(--sh);width:100.0%}
+.layer:hover{background:var(--yellow-soft)}
+.layer .no{font-family:var(--mono);font-size:24px;font-weight:800;color:var(--pri);line-height:1}
+.layer .no small{display:block;font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:1px}
+.layer h3{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:.5px}
+.layer p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.layer .go{font-size:13px;color:var(--pri);font-weight:800;white-space:nowrap}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.mod{display:block;background:var(--card);border:1.5px solid var(--line2);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;box-shadow:var(--sh-s);width:100.0%}
+.mod:hover{border-color:var(--pri);background:var(--yellow-soft)}
+.mod .m-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.mod b{font-size:15.5px;font-weight:800;letter-spacing:.5px}
+.mod .cnt{font-family:var(--mono);font-size:12px;color:var(--pri);font-weight:700;white-space:nowrap}
+.mod p{margin:4px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{background:var(--card);border:1.5px dashed var(--pri);border-radius:10px;padding:12px 14px}
+.step b{display:flex;align-items:center;gap:7px;font-size:14.5px;margin-bottom:2px}
+.step b i{font-style:normal;font-family:var(--mono);font-size:12px;background:var(--pri);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.step p{margin:0;font-size:13px;color:var(--ink2);line-height:1.65}
+
+/* ---------- tenses ---------- */
+.tl{display:grid;grid-template-columns:74px repeat(4,minmax(0,1fr));gap:6px}
+.tl-corner{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:700}
+.tl-axis{grid-column:2 / -1;display:flex;align-items:center;gap:8px;padding:0 4px 2px 2px;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--pri);letter-spacing:1px;line-height:1.2}
+.tl-axis i{flex:1 1 auto;height:2px;background:var(--pri);border-radius:2px;position:relative}
+.tl-axis i:after{content:"";position:absolute;right:-1px;top:-4px;border-left:9px solid var(--pri);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.tl-colh{background:var(--pri);color:#fff;border-radius:8px;padding:7px 4px 5px;text-align:center;line-height:1.25}
+.tl-colh b{display:block;font-size:14.5px;font-weight:800;letter-spacing:1px}
+.tl-colh span{display:block;font-family:var(--mono);font-size:9.5px;opacity:.78;letter-spacing:.2px}
+.tl-rowh{background:var(--yellow);border:1.5px solid var(--pri);border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.tl-rowh b{font-size:14px;font-weight:900;letter-spacing:.5px}
+.tl-rowh span{font-family:var(--mono);font-size:9.5px;color:#5A4A12}
+.tcell{position:relative;background:var(--card);border:1.5px solid var(--line2);border-radius:8px;padding:9px 6px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:88px;text-align:center;box-shadow:var(--sh-s);transition:transform .12s ease,background .12s ease}
+.tcell:hover{border-color:var(--pri);background:var(--pri-soft);transform:translate(-1px,-1px)}
+.tcell{min-height:clamp(88px,9.2vh,140px)}
+.tcell .tf{font-family:var(--mono);font-size:12px;color:var(--pri);font-weight:700;line-height:1.3;word-break:break-word}
+.tcell .tn{font-size:10.5px;color:var(--ink2);line-height:1.25;font-weight:600}
+.tcell .tm{position:absolute;top:3px;right:5px;font-size:11px;line-height:1;letter-spacing:1px}
+.tcell .tm .d{color:var(--green)}
+.tcell .tm .f{color:#C79A00}
+.tcell.done{border-color:var(--green);background:#F3FAF6}
+.tl-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink3);margin-top:10px}
+.tl-legend b{font-family:var(--mono);color:var(--ink2)}
+.progline{display:flex;align-items:center;gap:10px;margin-top:12px}
+.progline .bar{flex:1 1 auto}
+.progline span{font-family:var(--mono);font-size:12.5px;color:var(--ink2);font-weight:700;white-space:nowrap}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;z-index:60;background:rgba(16,26,40,.52);display:flex;align-items:center;justify-content:center;padding:20px}
+.mask[hidden]{display:none}
+.sheet{background:var(--card);border:2px solid var(--pri);border-radius:14px;box-shadow:6px 6px 0 rgba(31,58,95,.28);width:100.0%;max-width:740px;max-height:88vh;overflow-y:auto;padding:20px 22px 22px;position:relative;overscroll-behavior:contain}
+.m-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:8px;border:1.5px solid var(--pri);background:var(--card);cursor:pointer;font-size:15px;color:var(--pri);font-weight:700;line-height:1}
+.m-x:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.m-eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;color:var(--pri);font-weight:700;margin:0 0 2px;text-transform:uppercase;padding-right:44px;line-height:1.5}
+.m-title{font-size:27px;font-weight:900;letter-spacing:1px;margin:0;line-height:1.25;padding-right:40px}
+.m-en{font-family:var(--mono);font-size:13px;color:var(--ink3);margin:2px 0 0}
+.m-sec{margin-top:16px}
+.m-sec>h4{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:7px}
+.m-sec>h4:before{content:"";width:16px;height:9px;background:var(--yellow);display:inline-block}
+.flines{border:1.5px solid var(--pri);border-radius:10px;overflow:hidden}
+.fline{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px dashed var(--line2)}
+.fline:last-child{border-bottom:0}
+.fline b{font-size:12.5px;color:var(--pri);font-weight:800}
+.fline span{font-family:var(--mono);font-size:13.5px;line-height:1.55;word-break:break-word}
+.ulist{margin:0;padding:0;list-style:none}
+.ulist li{position:relative;padding:5px 0 5px 20px;font-size:14.5px;line-height:1.7}
+.ulist li:before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;background:var(--pri);border-radius:2px;transform:rotate(45deg)}
+.ex{border-left:3px solid var(--pri);padding:4px 0 4px 11px;margin:0 0 11px}
+.ex:last-child{margin-bottom:0}
+.ex .en{font-family:var(--mono);font-size:14.5px;font-weight:600;margin:0;line-height:1.55;word-break:break-word}
+.ex .zh{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+.errc{background:var(--paper);border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;margin-bottom:9px}
+.errc:last-child{margin-bottom:0}
+.errc .bad,.errc .good{font-family:var(--mono);font-size:13.5px;margin:0;line-height:1.55;word-break:break-word}
+.errc .bad{color:var(--red);font-weight:700}
+.errc .good{color:var(--green);font-weight:700}
+.errc .bad:before{content:"\2717  ";font-weight:900}
+.errc .good:before{content:"\2713  ";font-weight:900}
+.errc .why{margin:5px 0 0;font-size:13px;color:var(--ink2);line-height:1.6}
+.errc .why b{color:var(--pri)}
+.tip{background:var(--yellow-soft);border:1.5px solid var(--yellow-line);border-radius:4px;padding:10px 13px;box-shadow:var(--sh-s);transform:rotate(-.5deg);margin-top:16px}
+.tip b{display:block;font-size:11.5px;letter-spacing:1.5px;color:#7A5E00;font-family:var(--mono);margin-bottom:2px}
+.tip p{margin:0;font-size:14px;font-weight:600;line-height:1.65}
+.m-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line2)}
+.m-acts .sp{flex:1 1 auto}
+.bottom-sheet .mask{align-items:flex-end;padding:0}
+
+/* ---------- parts ---------- */
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px}
+.part{background:var(--card);border:1.5px solid var(--line2);border-top:5px solid var(--rc,var(--pri));border-radius:10px;padding:12px 14px;box-shadow:var(--sh-s)}
+.part .p-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.part .p-h b{font-size:17px;font-weight:900}
+.part .p-h i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+.part .p-q{display:inline-block;margin:5px 0 4px;font-size:12px;font-weight:700;color:var(--rc,var(--pri));background:var(--rb,var(--pri-soft));border-radius:5px;padding:0 7px;line-height:21px}
+.part p{margin:2px 0 0;font-size:13px;color:var(--ink2);line-height:1.65}
+.part .p-src{font-size:12px;color:var(--ink3);margin-top:4px}
+.r-subj{--rc:#1F3A5F;--rb:#DCE7F3}
+.r-verb{--rc:#B8322E;--rb:#FBE1DF}
+.r-obj{--rc:#7A5E00;--rb:#FFF0B8}
+.r-pred{--rc:#22684C;--rb:#DDF0E6}
+.r-attr{--rc:#5B3E86;--rb:#EBE1F6}
+.r-adv{--rc:#155E6E;--rb:#D9EEF2}
+.r-comp{--rc:#9A4B12;--rb:#FBE6D2}
+.rbadge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:5px;padding:0 7px;line-height:20px;color:var(--rc,var(--pri));background:var(--rb,var(--pri-soft));font-family:var(--sans)}
+.pats{display:grid;gap:8px}
+.pat{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line2);border-radius:10px;padding:9px 13px}
+.pat .pf{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:6px;padding:4px 8px;text-align:center;line-height:1.4}
+.pat .pe{font-family:var(--mono);font-size:14px;font-weight:600;margin:0;line-height:1.5}
+.pat .pz{font-size:12.5px;color:var(--ink3);margin:1px 0 0}
+.sent-card{margin-top:4px}
+.sent-en{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-end;margin:6px 0 10px}
+.tok{border:1.5px solid var(--rc);background:var(--rb);border-radius:8px;padding:4px 9px 3px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;cursor:pointer;font:inherit;text-align:center}
+.tok .tw{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--ink)}
+.tok .tl{font-size:11.5px;font-weight:800;color:var(--rc);white-space:nowrap}
+.tok .tl i{font-style:normal;font-weight:600;color:var(--ink2);font-size:11px}
+.tok .tl q{quotes:none;font-size:11px;font-weight:600;color:var(--ink2)}
+.sent-card.guess .tok:not(.open) .tl{display:none}
+.sent-card.guess .tok:not(.open)::after{content:"?";font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--rc)}
+.sent-card.guess .tok.open{cursor:default}
+.tok.scan{border-style:dashed;background:var(--card)}
+.token-notes{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.token-notes li{font-size:13px;color:var(--ink2);line-height:1.6;display:flex;gap:7px;align-items:baseline}
+.token-notes li .rbadge{flex:0 0 auto}
+.guess-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+
+/* ---------- clauses ---------- */
+.tabhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:0 0 4px}
+.subcard{background:var(--card);border:1.5px solid var(--line2);border-left:5px solid var(--pri);border-radius:10px;padding:13px 15px;margin-top:11px;box-shadow:var(--sh-s)}
+.subcard h3{margin:0 0 4px;font-size:17px;font-weight:900;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.subcard h3 i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink3);font-weight:600}
+.conjs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 9px}
+.conjs span{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--pri-soft);color:var(--pri);border-radius:5px;padding:1px 7px;border:1px solid #C9D7E8}
+.subnote{background:var(--yellow-soft);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.65;margin:8px 0 0;color:var(--ink)}
+.subnote b{color:#7A5E00}
+.relcard{background:var(--card);border:1.5px solid var(--line2);border-radius:10px;padding:11px 13px;box-shadow:var(--sh-s)}
+.relrow{display:grid;grid-template-columns:96px 74px 1fr 1.5fr;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}
+.relrow:last-child{border-bottom:0}
+.relrow .rh{font-family:var(--mono);font-weight:800;color:var(--pri);font-size:14px}
+.relrow .rc{font-size:12.5px;color:var(--ink2)}
+.relrow .rf{font-size:12.5px;color:var(--ink2)}
+.relrow .re{font-family:var(--mono);font-size:13px;line-height:1.5}
+.relrow.head{font-size:12px;color:var(--ink3);font-weight:700;padding-top:0}
+.relrow.head span{font-family:var(--sans)}
+
+/* ---------- nonfinite ---------- */
+.nf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nf{background:var(--card);border:1.5px solid var(--pri);border-radius:12px;padding:15px 16px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.nf .nf-form{font-family:var(--mono);font-size:27px;font-weight:800;color:var(--pri);line-height:1.15}
+.nf .nf-cn{font-size:13px;color:var(--ink3);margin:2px 0 7px;font-weight:600}
+.nf .nf-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.nf .nf-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.nf .nf-list li{font-size:13px;color:var(--ink2);line-height:1.55}
+.nf .nf-list .en{display:block;font-family:var(--mono);font-size:13.5px;color:var(--ink);font-weight:600}
+.nf .nf-list .fn{display:inline-block;font-size:11px;font-weight:800;color:var(--pri);background:var(--pri-soft);border-radius:4px;padding:0 5px;margin-right:4px}
+.nf .nf-bottom{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line2);margin-top:11px;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.nf .nf-bottom b{color:var(--pri);font-size:12px}
+.nf-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cmp{display:grid;gap:0;border:1.5px solid var(--pri);border-radius:10px;overflow:hidden;background:var(--card)}
+.cmp-row{display:grid;grid-template-columns:90px 80px 1fr 90px 1.3fr;gap:8px;padding:9px 12px;border-bottom:1px dashed var(--line2);font-size:13px;align-items:baseline}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row.head{background:var(--pri);color:#fff;font-weight:800;font-size:12.5px;border-bottom:0}
+.cmp-row .cf{font-family:var(--mono);font-weight:800;color:var(--pri);font-size:14px}
+.cmp-row.head .cf{color:#fff}
+.cmp-row .ce{font-family:var(--mono);font-size:12.5px;line-height:1.5}
+.same-card{padding:14px 16px}
+.same-q{font-family:var(--sans);font-size:15.5px;font-weight:800;color:var(--ink);margin:0 0 10px;line-height:1.5}
+.same-q .tag{margin-right:8px}
+.same-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.same-col{background:var(--paper);border:1.5px solid var(--line2);border-radius:8px;padding:10px 12px}
+.same-col .sc-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.same-col .sc-h b{font-family:var(--mono);font-size:14px;color:var(--pri);font-weight:800}
+.same-col .sc-h span{font-size:11.5px;color:var(--ink3)}
+.same-col p{margin:0}
+.same-col .en{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.55;word-break:break-word}
+.same-col .en mark{background:linear-gradient(180deg,transparent 52%,var(--yellow) 52%);color:inherit;padding:0 1px}
+.same-col .zh{font-size:12.5px;color:var(--ink2);margin-top:4px}
+
+/* ---------- words ---------- */
+.words-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.word{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:14px 16px;box-shadow:var(--sh-s);position:relative}
+.word:hover{border-color:var(--pri)}
+.word .w-no{font-family:var(--mono);font-size:30px;font-weight:800;color:var(--pri);opacity:.16;position:absolute;top:6px;right:12px;line-height:1;pointer-events:none}
+.word h3{margin:0;font-size:18px;font-weight:900;display:flex;align-items:baseline;gap:8px}
+.word h3 i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink3);font-weight:600}
+.word .w-duty{font-size:13.5px;color:var(--ink2);margin:3px 0 7px;line-height:1.6}
+.word .w-ex{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.word .w-ex span{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--yellow-soft);border:1px solid var(--yellow-line);border-radius:5px;padding:0 6px;line-height:20px}
+.word .w-sent{font-family:var(--mono);font-size:13.5px;font-weight:600;margin:0;line-height:1.55}
+.word .w-zh{font-size:12.5px;color:var(--ink3);margin:1px 0 6px}
+.word .w-point{font-size:13px;color:var(--ink2);line-height:1.65;margin:0;padding-top:7px;border-top:1px dashed var(--line2)}
+.word .w-point b{color:var(--pri)}
+.word .w-acts{display:flex;gap:6px;margin-top:9px}
+
+/* ---------- adverbials ---------- */
+.adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adv{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:13px 15px 13px 17px;box-shadow:var(--sh-s);position:relative;overflow:hidden}
+.adv:hover{border-color:var(--pri)}
+.adv:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pri)}
+.adv .a-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.adv .a-no{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--ink3)}
+.adv h3{margin:0;font-size:17px;font-weight:900}
+.adv .a-q{font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:5px;padding:0 7px;line-height:20px}
+.adv .a-words{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.adv .a-words span{font-family:var(--mono);font-size:12px;background:var(--card2);border-radius:4px;padding:0 6px;line-height:20px;color:var(--ink2)}
+.adv .a-tip{font-size:12.5px;color:var(--ink3);margin:6px 0 0;line-height:1.6}
+.adv-acts{display:flex;gap:6px;margin-top:8px}
+
+/* ---------- errors ---------- */
+.err-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.errcard{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:13px 15px;box-shadow:var(--sh-s)}
+.errcard:hover{border-color:var(--pri)}
+.errcard .e-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.errcard .e-no{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--ink3)}
+
+/* ---------- star ---------- */
+.star-wrap{border:1.5px solid var(--pri);border-radius:14px;background:var(--card);box-shadow:var(--sh);padding:6px;overflow:hidden}
+svg.star{display:block;width:100.0%;height:auto}
+.sedge{stroke:#C3CBD4;stroke-width:1.4}
+.sedge.on{stroke:var(--pri);stroke-width:1.4;opacity:.45}
+.snode{cursor:pointer}
+.slabel{font-family:var(--sans)}
+.snode circle{transition:r .15s ease}
+.snode:hover .slabel{text-decoration:underline}
+.stree{display:grid;gap:11px}
+.stree .center{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;border-radius:12px;padding:10px;font-weight:900;font-size:18px;letter-spacing:2px}
+.sbranch{background:var(--card);border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;box-shadow:var(--sh-s)}
+.sbranch .s-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sbranch .s-h b{font-size:15px;font-weight:900}
+.sbranch .s-h button{font-size:12px;color:var(--pri);font-weight:700;border:0;background:transparent;cursor:pointer}
+.sbranch .leafs{display:flex;flex-wrap:wrap;gap:6px}
+.leafchip{border:1px solid var(--line2);background:var(--paper);border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;line-height:1.6}
+.leafchip:hover{border-color:var(--pri);background:var(--yellow-soft);color:var(--ink)}
+.star-hint{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
+
+/* ---------- fav / progress ---------- */
+.prog-card{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--pri) calc(var(--p,0)*1%),var(--card2) 0);position:relative;margin:0 auto}
+.ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card);border:1.5px solid var(--line2)}
+.ring div{position:relative;text-align:center;line-height:1.15}
+.ring b{display:block;font-family:var(--mono);font-size:28px;font-weight:800;color:var(--pri)}
+.ring span{font-size:11.5px;color:var(--ink3)}
+.pg-rows{display:grid;gap:9px}
+.pg-row{display:grid;grid-template-columns:84px 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.pg-row b{font-weight:800}
+.pg-row span{font-family:var(--mono);font-size:12px;color:var(--ink3);text-align:right}
+.fvrow{display:grid;grid-template-columns:44px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line2)}
+.fvrow:last-child{border-bottom:0}
+.fvrow .fk{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--pri);background:var(--pri-soft);border-radius:5px;text-align:center;line-height:20px}
+.fvrow .ft{font-size:14px;font-weight:700;cursor:pointer;text-align:left;border:0;background:transparent;padding:0}
+.fvrow .ft:hover{color:var(--pri);text-decoration:underline}
+.fvrow .fs{font-size:12px;color:var(--ink3);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{border:1.5px dashed var(--line2);border-radius:10px;padding:20px;text-align:center;color:var(--ink3);font-size:13.5px}
+
+/* ---------- search ---------- */
+.sbox{display:flex;align-items:center;gap:9px;border:2px solid var(--pri);background:var(--card);border-radius:12px;padding:8px 10px 8px 14px;box-shadow:var(--sh)}
+.sbox input{flex:1 1 auto;border:0;background:transparent;outline:none;font-size:16px;padding:5px 0;min-width:0}
+.sbox input::placeholder{color:var(--ink3)}
+.sbox input::-webkit-search-cancel-button,.sbox input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.sbox svg{width:18px;height:18px;color:var(--pri);flex:0 0 auto}
+.sbox .clr{border:0;background:var(--card2);border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--ink2);font-size:14px;flex:0 0 auto}
+.sres{margin-top:16px}
+.rgroup{margin-top:18px}
+.rgroup h3{font-size:13px;font-weight:800;color:var(--pri);letter-spacing:1px;margin:0 0 7px;font-family:var(--mono);display:flex;align-items:center;gap:8px}
+.rgroup h3:after{content:"";flex:1 1 auto;height:1px;background:var(--line2)}
+.ritem{display:block;width:100.0%;text-align:left;background:var(--card);border:1.5px solid var(--line2);border-radius:10px;padding:9px 12px;margin-bottom:7px;cursor:pointer}
+.ritem:hover{border-color:var(--pri);background:var(--yellow-soft)}
+.ritem b{display:block;font-size:14.5px;font-weight:800}
+.ritem b i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink3);font-weight:600;margin-left:6px}
+.ritem span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.55;word-break:break-word}
+.rhint{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.rhint button{border:1px dashed var(--line2);background:var(--card);border-radius:6px;padding:2px 9px;font-size:12.5px;color:var(--ink2);cursor:pointer;font-family:var(--mono)}
+.rhint button:hover{border-color:var(--pri);color:var(--pri)}
+
+/* ---------- watermark / toast ---------- */
+.wm{position:fixed;right:14px;bottom:10px;z-index:40;pointer-events:none;-webkit-user-select:none;user-select:none;max-width:calc(100vw - 28px);padding:4px 11px;border-radius:999px;font-family:var(--sans);font-size:11px;line-height:1.5;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink3);background:var(--paper);border:1px solid var(--line);opacity:.9}
+.wm-short{display:none}
+#toast{position:fixed;left:50%;bottom:46px;transform:translate(-50%,10px);background:var(--pri);color:#fff;padding:8px 16px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:80;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+.nf-grid{grid-template-columns:1fr}
+.same-grid{grid-template-columns:1fr}
+.hero{grid-template-columns:1fr;gap:14px}
+.miniweave{margin:0 auto}
+.weave-cap{margin:2px auto 0;text-align:center}
+}
+@media (max-width:700px){
+.brand i{display:none}
+.words-grid,.adv-grid,.err-grid{grid-template-columns:1fr}
+.pat{grid-template-columns:1fr;gap:4px}
+.pat .pf{text-align:left}
+.relrow{grid-template-columns:1fr;gap:1px;padding:9px 0}
+.relrow.head{display:none}
+.relrow .rc:before{content:"指代 · ";color:var(--ink3)}
+.relrow .rf:before{content:"成分 · ";color:var(--ink3)}
+.cmp-row{grid-template-columns:1fr 1fr;gap:2px 8px;padding:9px 10px}
+.cmp-row.head{display:none}
+.cmp-row .cv:before{content:"语态 · ";color:var(--ink3)}
+.cmp-row .ct:before{content:"时间 · ";color:var(--ink3)}
+.cmp-row .cfn:before{content:"功能 · ";color:var(--ink3)}
+.cmp-row .ce{grid-column:1 / -1}
+.steps{grid-template-columns:1fr}
+.prog-card{grid-template-columns:1fr;gap:14px}
+.fvrow{grid-template-columns:44px 1fr auto}
+.fvrow .fs{display:none}
+}
+@media (max-width:640px){
+.top-in{gap:8px;padding:9px 12px 0}
+.brand b{font-size:20px;letter-spacing:2px}
+.brand svg{width:22px;height:22px}
+.nav button{font-size:13px;padding:6px 8px}
+.wrap{padding:0 12px}
+.page{padding:18px 0 100px}
+.h1{font-size:25px}
+.h2{font-size:18px}
+.tl{grid-template-columns:60px repeat(4,minmax(0,1fr));gap:4px}
+.tl-rowh b{font-size:12px;letter-spacing:0}
+.tl-rowh span{display:none}
+.tl-axis{font-size:9.5px;letter-spacing:0;gap:5px;padding:0 2px 1px}
+.tl-colh{padding:6px 2px 4px}
+.tl-colh b{font-size:12.5px;letter-spacing:0}
+.tl-colh span{display:none}
+.tcell{padding:6px 3px 5px;min-height:84px}
+.tcell .tf{font-size:10.5px}
+.tcell .tn{font-size:9.5px}
+.tl-corner{font-size:9.5px}
+.layer{grid-template-columns:44px 1fr;gap:9px;padding:11px 12px}
+.layer .no{font-size:19px}
+.layer .go{display:none}
+.layer h3{font-size:15.5px}
+.layer p{font-size:12.5px}
+.stats{gap:7px}
+.stat{padding:9px 9px 7px}
+.stat b{font-size:21px}
+.stat span{font-size:11.5px}
+.tok .tw{font-size:13px}
+.sheet{max-height:92vh;padding:16px 14px 20px}
+.mask{align-items:flex-end;padding:0}
+.sheet{border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -4px 0 rgba(31,58,95,.2)}
+.m-title{font-size:23px}
+.fline{grid-template-columns:46px 1fr;gap:6px;padding:7px 9px}
+.fline span{font-size:12.5px}
+.wm{right:8px;bottom:7px;font-size:10px;padding:3px 9px;letter-spacing:0;max-width:calc(100vw - 16px)}
+.wm-long{display:none}
+.wm-short{display:inline}
+}
+@media (max-width:380px){
+.tcell .tn{font-size:9px}
+.tl-rowh b{font-size:11px}
+}
+
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="wrap" id="view" tabindex="-1"></main>
+<div class="wm" id="wm"><span class="wm-long">© 2026 语织 · 小红书 @JQen（小红书号 492493208）</span><span class="wm-short">© 语织 · @JQen · 小红书号 492493208</span></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="mask" id="mask" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script>
+window.__YZ__ = {
+meta: {
+  name: "语织",
+  pinyin: "YU ZHI",
+  sub: "英语语法认知系统",
+  ver: "v1.0",
+  tagline: "时 × 态，织成一张语法网"
+},
+times: [
+  { k: "present", n: "现在", en: "Present" },
+  { k: "past", n: "过去", en: "Past" },
+  { k: "future", n: "将来", en: "Future" },
+  { k: "pfuture", n: "过去将来", en: "Past Future" }
+],
+aspects: [
+  { k: "simple", n: "一般", en: "Simple" },
+  { k: "cont", n: "进行", en: "Continuous" },
+  { k: "perf", n: "完成", en: "Perfect" },
+  { k: "pcont", n: "完成进行", en: "Perfect Cont." }
+]
+};
+
+window.__YZ__.tenses = [
+/* ===== 现在 ===== */
+{
+  id: "present-simple", name: "一般现在时", en: "Simple Present", time: "present", aspect: "simple",
+  form: "主语 + 动词原形 / 动词三单（-s / -es）",
+  neg: "主语 + don't / doesn't + 动词原形",
+  q: "Do / Does + 主语 + 动词原形 …?",
+  use: [
+    "习惯性、反复发生的动作（常配 every day / usually / often）",
+    "客观事实、普遍真理或长期存在的状态",
+    "按时刻表、日程将要发生的事"
+  ],
+  examples: [
+    { en: "She walks to school every day.", zh: "她每天步行上学。" },
+    { en: "The sun rises in the east.", zh: "太阳从东方升起。" },
+    { en: "The train leaves at seven tomorrow morning.", zh: "火车明早七点发车。" }
+  ],
+  errors: [
+    { bad: "She walk to school every day.", good: "She walks to school every day.", why: "主语是第三人称单数，动词要加 -s。" },
+    { bad: "He don't like coffee.", good: "He doesn't like coffee.", why: "三单的否定用 doesn't，后面的动词回到原形。" }
+  ],
+  tip: "三单看主语：he / she / it 或单数名词后面，动词别忘加 -s。"
+},
+{
+  id: "present-cont", name: "现在进行时", en: "Present Continuous", time: "present", aspect: "cont",
+  form: "am / is / are + 动词-ing",
+  neg: "am / is / are + not + 动词-ing",
+  q: "Am / Is / Are + 主语 + 动词-ing …?",
+  use: [
+    "说话时正在进行的动作（常配 now / Look! / Listen!）",
+    "现阶段正在进行、暂时性的动作（these days）",
+    "按计划、安排将要发生的事（多与 come / go / leave / arrive 搭配）"
+  ],
+  examples: [
+    { en: "Look! The children are playing in the yard.", zh: "看！孩子们正在院子里玩。" },
+    { en: "I am reading a novel these days.", zh: "这些天我在读一本小说。" },
+    { en: "We are leaving for Beijing tomorrow.", zh: "我们明天动身去北京。" }
+  ],
+  errors: [
+    { bad: "I am knowing the answer.", good: "I know the answer.", why: "know 是状态动词，一般不用进行时。" },
+    { bad: "She is swim in the pool.", good: "She is swimming in the pool.", why: "进行时是 be + 动词-ing，swim 要双写 m 再加 -ing。" }
+  ],
+  tip: "进行时 = be + -ing：be 随主语变，-ing 不变。"
+},
+{
+  id: "present-perf", name: "现在完成时", en: "Present Perfect", time: "present", aspect: "perf",
+  form: "have / has + 过去分词（done）",
+  neg: "have / has + not + 过去分词（haven't / hasn't）",
+  q: "Have / Has + 主语 + 过去分词 …?",
+  use: [
+    "过去发生的动作对现在造成影响或结果",
+    "从过去开始、持续到现在的动作或状态（for + 时间段 / since + 时间点）",
+    "到现在为止的经历（ever / never / twice）"
+  ],
+  examples: [
+    { en: "I have finished my homework.", zh: "我已经写完作业了。" },
+    { en: "She has lived here since 2015.", zh: "她自 2015 年起就住在这儿。" },
+    { en: "Have you ever been to Yunnan?", zh: "你去过云南吗？" }
+  ],
+  errors: [
+    { bad: "I have seen him yesterday.", good: "I saw him yesterday.", why: "yesterday 是明确的过去时间，要用一般过去时。" },
+    { bad: "She has lived here for 2015.", good: "She has lived here since 2015.", why: "for 接时间段，since 接时间点。" }
+  ],
+  tip: "完成时两个关键词：for 接段，since 接点；yesterday / ago 一出现，换回一般过去时。"
+},
+{
+  id: "present-pcont", name: "现在完成进行时", en: "Present Perfect Continuous", time: "present", aspect: "pcont",
+  form: "have / has been + 动词-ing",
+  neg: "have / has not been + 动词-ing",
+  q: "Have / Has + 主语 + been + 动词-ing …?",
+  use: [
+    "从过去开始一直持续到现在，可能还会继续下去",
+    "强调动作的持续过程，常带感情色彩（累、烦、满意）",
+    "常与 for / since / all day / these days 连用"
+  ],
+  examples: [
+    { en: "I have been waiting for you for two hours.", zh: "我已经等了你两个小时。" },
+    { en: "It has been raining since morning.", zh: "从早上起就一直在下雨。" },
+    { en: "She has been studying English for five years.", zh: "她学英语已经学了五年。" }
+  ],
+  errors: [
+    { bad: "I have been knowing him for years.", good: "I have known him for years.", why: "know 是状态动词，用现在完成时，不用完成进行时。" },
+    { bad: "He has been work here for a month.", good: "He has been working here for a month.", why: "完成进行时是 have / has been + 动词-ing。" }
+  ],
+  tip: "have / has been doing：一直在做，还没停。"
+},
+/* ===== 过去 ===== */
+{
+  id: "past-simple", name: "一般过去时", en: "Simple Past", time: "past", aspect: "simple",
+  form: "动词过去式（did）",
+  neg: "didn't + 动词原形",
+  q: "Did + 主语 + 动词原形 …?",
+  use: [
+    "过去某个时间发生并已结束的动作（yesterday / last week / two days ago）",
+    "过去的习惯或状态",
+    "过去连续发生的一串动作"
+  ],
+  examples: [
+    { en: "I visited my grandparents last weekend.", zh: "我上周末去看望了祖父母。" },
+    { en: "He wrote a letter to me two days ago.", zh: "他两天前给我写了一封信。" },
+    { en: "When I was young, I played football every Sunday.", zh: "我小时候每个星期天都踢足球。" }
+  ],
+  errors: [
+    { bad: "I go to the park yesterday.", good: "I went to the park yesterday.", why: "句中有 yesterday，动词要用过去式。" },
+    { bad: "Did you went there?", good: "Did you go there?", why: "助动词 did 后面，动词要回到原形。" }
+  ],
+  tip: "过去时三件套：did 问、didn't 否、动词回原形。"
+},
+{
+  id: "past-cont", name: "过去进行时", en: "Past Continuous", time: "past", aspect: "cont",
+  form: "was / were + 动词-ing",
+  neg: "was / were + not + 动词-ing",
+  q: "Was / Were + 主语 + 动词-ing …?",
+  use: [
+    "过去某一时刻或某一段时间正在进行的动作",
+    "一个长动作正在进行时，另一个短动作插入（when / while）",
+    "两个过去动作同时进行"
+  ],
+  examples: [
+    { en: "I was doing my homework at eight last night.", zh: "昨晚八点我正在写作业。" },
+    { en: "While she was cooking, the phone rang.", zh: "她正在做饭时，手机响了。" },
+    { en: "They were playing basketball when it began to rain.", zh: "他们正在打篮球，这时开始下雨了。" }
+  ],
+  errors: [
+    { bad: "I was go home when it rained.", good: "I was going home when it rained.", why: "过去进行时是 was / were + 动词-ing。" },
+    { bad: "She were reading a book at that time.", good: "She was reading a book at that time.", why: "主语是 she，be 动词用 was。" }
+  ],
+  tip: "长动作 was / were doing，短动作 came / rang 用一般过去时。"
+},
+{
+  id: "past-perf", name: "过去完成时", en: "Past Perfect", time: "past", aspect: "perf",
+  form: "had + 过去分词（done）",
+  neg: "had not + 过去分词（hadn't）",
+  q: "Had + 主语 + 过去分词 …?",
+  use: [
+    "过去某一时间之前已经完成的动作，也就是「过去的过去」",
+    "常用于 by the time / before / after / when 引导的句子",
+    "表示截至过去某时的经历或状态"
+  ],
+  examples: [
+    { en: "By the time we arrived, the film had begun.", zh: "我们到达时，电影已经开始了。" },
+    { en: "She had left before I called her.", zh: "我联系她之前，她已经走了。" },
+    { en: "He said he had visited the museum twice.", zh: "他说他去过那家博物馆两次。" }
+  ],
+  errors: [
+    { bad: "When I got to the station, the train has left.", good: "When I got to the station, the train had left.", why: "两个过去动作有先后，先发生的用过去完成时。" },
+    { bad: "I had saw the film before.", good: "I had seen the film before.", why: "过去完成时是 had + 过去分词，see 的过去分词是 seen。" }
+  ],
+  tip: "两个过去动作比先后，先发生的用 had done。"
+},
+{
+  id: "past-pcont", name: "过去完成进行时", en: "Past Perfect Continuous", time: "past", aspect: "pcont",
+  form: "had been + 动词-ing",
+  neg: "had not been + 动词-ing",
+  q: "Had + 主语 + been + 动词-ing …?",
+  use: [
+    "从过去某一时间之前开始，一直持续到过去另一时间的动作",
+    "强调动作的持续过程，常用来交代原因",
+    "常与 for / since / all day / before / when 连用"
+  ],
+  examples: [
+    { en: "He had been waiting for two hours before the bus came.", zh: "公交车来时，他已经等了两个小时。" },
+    { en: "She was tired because she had been working all day.", zh: "她很累，因为她干了一整天活。" },
+    { en: "They had been living there for ten years when I met them.", zh: "我遇到他们时，他们已经在那儿住了十年。" }
+  ],
+  errors: [
+    { bad: "I had been study English for three years before I moved here.", good: "I had been studying English for three years before I moved here.", why: "过去完成进行时是 had been + 动词-ing。" },
+    { bad: "She had been knowing him for years.", good: "She had known him for years.", why: "know 是状态动词，用过去完成时即可。" }
+  ],
+  tip: "had been doing：到过去某时为止，一直在做。"
+},
+/* ===== 将来 ===== */
+{
+  id: "future-simple", name: "一般将来时", en: "Simple Future", time: "future", aspect: "simple",
+  form: "will + 动词原形 / be going to + 动词原形",
+  neg: "will not（won't）+ 动词原形",
+  q: "Will + 主语 + 动词原形 …?",
+  use: [
+    "将来要发生的动作或存在的状态",
+    "will 表临时决定或单纯预测；be going to 表打算，或有迹象要发生",
+    "祈使句 + and / or + 主语 + will，表结果"
+  ],
+  examples: [
+    { en: "I will call you tomorrow.", zh: "我明天打给你。" },
+    { en: "Look at the dark clouds. It is going to rain.", zh: "看那乌云，要下雨了。" },
+    { en: "She will be ten years old next month.", zh: "她下个月就十岁了。" }
+  ],
+  errors: [
+    { bad: "I will went there tomorrow.", good: "I will go there tomorrow.", why: "will 后面接动词原形。" },
+    { bad: "He will comes back next week.", good: "He will come back next week.", why: "will 后面不管主语是谁，都用动词原形。" }
+  ],
+  tip: "will + 原形，一视同仁，不分人称。"
+},
+{
+  id: "future-cont", name: "将来进行时", en: "Future Continuous", time: "future", aspect: "cont",
+  form: "will be + 动词-ing",
+  neg: "will not be + 动词-ing",
+  q: "Will + 主语 + be + 动词-ing …?",
+  use: [
+    "将来某一时刻正在进行的动作",
+    "将来按计划或安排要进行的动作",
+    "对将来情况的预测"
+  ],
+  examples: [
+    { en: "This time tomorrow I will be flying to Shanghai.", zh: "明天这个时候，我将正飞往上海。" },
+    { en: "What will you be doing at eight tonight?", zh: "今晚八点你会在做什么？" },
+    { en: "They will be playing football at this time tomorrow.", zh: "明天这个时候他们正在踢足球。" }
+  ],
+  errors: [
+    { bad: "I will be fly to Beijing tomorrow.", good: "I will be flying to Beijing tomorrow.", why: "将来进行时是 will be + 动词-ing。" },
+    { bad: "She will be work at nine tomorrow.", good: "She will be working at nine tomorrow.", why: "will be 后面要用动词-ing。" }
+  ],
+  tip: "will be doing：将来的某个时间点，正在做。"
+},
+{
+  id: "future-perf", name: "将来完成时", en: "Future Perfect", time: "future", aspect: "perf",
+  form: "will have + 过去分词（done）",
+  neg: "will not have + 过去分词",
+  q: "Will + 主语 + have + 过去分词 …?",
+  use: [
+    "将来某一时间之前已经完成的动作",
+    "常与 by + 将来时间 / by the time / before 连用",
+    "表示持续到将来某时的状态"
+  ],
+  examples: [
+    { en: "By the end of this year, I will have learned 2,000 words.", zh: "到今年年底，我将已经学会 2000 个单词。" },
+    { en: "She will have finished her work by nine o'clock.", zh: "她九点前就会把活儿干完。" },
+    { en: "By 2030, the city will have built ten new parks.", zh: "到 2030 年，这座城市将已建成十座新公园。" }
+  ],
+  errors: [
+    { bad: "I will have finish it by Friday.", good: "I will have finished it by Friday.", why: "will have 后面要用过去分词。" },
+    { bad: "By next month, I will finish the book.", good: "By next month, I will have finished the book.", why: "by + 将来时间，强调到那时已经完成，用将来完成时。" }
+  ],
+  tip: "by + 将来时间 → will have done。"
+},
+{
+  id: "future-pcont", name: "将来完成进行时", en: "Future Perfect Continuous", time: "future", aspect: "pcont",
+  form: "will have been + 动词-ing",
+  neg: "will not have been + 动词-ing",
+  q: "Will + 主语 + have been + 动词-ing …?",
+  use: [
+    "将来某一时间之前一直持续，到那时还在继续",
+    "强调动作持续的时间长度（常配 by … for + 时间段）",
+    "使用频率较低，认识结构、看懂即可"
+  ],
+  examples: [
+    { en: "By next June, I will have been studying English for ten years.", zh: "到明年六月，我学英语就满十年了。" },
+    { en: "By this time next week, they will have been working here for a year.", zh: "到下星期的这个时候，他们就在这里工作满一年了。" },
+    { en: "By the end of this term, she will have been teaching for twenty years.", zh: "到本学期末，她教书就满二十年了。" }
+  ],
+  errors: [
+    { bad: "By next year, I will have been know him for ten years.", good: "By next year, I will have known him for ten years.", why: "know 是状态动词，用将来完成时，不用完成进行时。" },
+    { bad: "He will have been work there for a year by then.", good: "He will have been working there for a year by then.", why: "将来完成进行时是 will have been + 动词-ing。" }
+  ],
+  tip: "will have been doing：到将来某时为止，已经持续了多久。"
+},
+/* ===== 过去将来 ===== */
+{
+  id: "pfuture-simple", name: "一般过去将来时", en: "Simple Past Future", time: "pfuture", aspect: "simple",
+  form: "would + 动词原形 / was（were）going to + 动词原形",
+  neg: "would not（wouldn't）+ 动词原形",
+  q: "Would + 主语 + 动词原形 …?",
+  use: [
+    "从过去某一时间看将要发生的动作或状态",
+    "常用于宾语从句（主句谓语是 said / thought / knew 等过去时）",
+    "was / were going to 表过去的打算"
+  ],
+  examples: [
+    { en: "He said he would come back the next day.", zh: "他说他第二天回来。" },
+    { en: "I thought it was going to rain.", zh: "我以为要下雨了。" },
+    { en: "She told me she would visit her aunt that weekend.", zh: "她告诉我那个周末她要去看望姑妈。" }
+  ],
+  errors: [
+    { bad: "He said he will come the next day.", good: "He said he would come the next day.", why: "主句是过去时，宾语从句要「时态后移」，will 变 would。" },
+    { bad: "I knew he would goes there.", good: "I knew he would go there.", why: "would 后面接动词原形。" }
+  ],
+  tip: "主句一过去，从句里 will 变 would、can 变 could。"
+},
+{
+  id: "pfuture-cont", name: "过去将来进行时", en: "Past Future Continuous", time: "pfuture", aspect: "cont",
+  form: "would be + 动词-ing",
+  neg: "would not be + 动词-ing",
+  q: "Would + 主语 + be + 动词-ing …?",
+  use: [
+    "从过去看，将来某一时刻正在进行的动作",
+    "常出现在宾语从句中",
+    "表示过去计划中将来会进行的活动"
+  ],
+  examples: [
+    { en: "He said he would be flying to Tokyo the next day.", zh: "他说他第二天将正飞往东京。" },
+    { en: "She told me that at eight that evening she would be having a meeting.", zh: "她告诉我那天晚上八点她正在开会。" },
+    { en: "I knew they would be waiting for me at the gate.", zh: "我知道他们会在门口等我。" }
+  ],
+  errors: [
+    { bad: "He said he would be wait at the station.", good: "He said he would be waiting at the station.", why: "过去将来进行时是 would be + 动词-ing。" }
+  ],
+  tip: "would be doing：站在过去看将来，某时正在做。"
+},
+{
+  id: "pfuture-perf", name: "过去将来完成时", en: "Past Future Perfect", time: "pfuture", aspect: "perf",
+  form: "would have + 过去分词（done）",
+  neg: "would not have + 过去分词",
+  q: "Would + 主语 + have + 过去分词 …?",
+  use: [
+    "从过去看，到将来某一时间之前已经完成的动作",
+    "常与 by + 过去将来时间 / by the time 连用",
+    "多出现在宾语从句中"
+  ],
+  examples: [
+    { en: "He said he would have finished the report by Friday.", zh: "他说他会在周五前写完报告。" },
+    { en: "She hoped that she would have saved enough money by the end of the year.", zh: "她希望到年底能攒够钱。" },
+    { en: "I thought the train would have left by the time I got there.", zh: "我以为等我到那儿时火车已经开走了。" }
+  ],
+  errors: [
+    { bad: "He said he would have finish the work by noon.", good: "He said he would have finished the work by noon.", why: "would have 后面要用过去分词。" }
+  ],
+  tip: "would have done：从过去看，到某个将来时间点已经做完。"
+},
+{
+  id: "pfuture-pcont", name: "过去将来完成进行时", en: "Past Future Perfect Continuous", time: "pfuture", aspect: "pcont",
+  form: "would have been + 动词-ing",
+  neg: "would not have been + 动词-ing",
+  q: "Would + 主语 + have been + 动词-ing …?",
+  use: [
+    "从过去看，到将来某一时间为止一直持续的动作",
+    "强调持续的时间长度",
+    "使用频率很低，认识结构、看懂即可"
+  ],
+  examples: [
+    { en: "He said that by next month he would have been working in this company for ten years.", zh: "他说到下个月，他就在这家公司工作满十年了。" },
+    { en: "She told me that by the end of that year she would have been teaching for fifteen years.", zh: "她告诉我到那年年底她教书就满十五年了。" },
+    { en: "I knew that by the following spring they would have been living in the new house for five years.", zh: "我知道到第二年春天，他们就在新房子里住满五年了。" }
+  ],
+  errors: [
+    { bad: "He said he would have been work there for a year by then.", good: "He said he would have been working there for a year by then.", why: "过去将来完成进行时是 would have been + 动词-ing。" }
+  ],
+  tip: "would have been doing：过去看将来，到那时已持续多久。"
+}
+];
+
+window.__YZ__.components = [
+  { k: "subj", n: "主语", en: "Subject", q: "谁 / 什么", src: "名词、代词、动名词、不定式、从句", desc: "句子谈论的对象或动作的发出者，通常放在句首。" },
+  { k: "verb", n: "谓语", en: "Predicate", q: "做什么 / 是什么", src: "动词（短语）", desc: "说明主语做什么或是什么，有时态、语态和人称的变化。" },
+  { k: "obj", n: "宾语", en: "Object", q: "动作指向谁 / 什么", src: "名词、代词、动名词、不定式、从句", desc: "动作的对象或承受者，分直接宾语和间接宾语，跟在及物动词后面。" },
+  { k: "pred", n: "表语", en: "Predicative", q: "主语是什么 / 怎么样", src: "名词、形容词、介词短语、从句", desc: "跟在系动词后面，说明主语的身份、性质或状态。" },
+  { k: "attr", n: "定语", en: "Attributive", q: "什么样的 / 谁的", src: "形容词、名词、介词短语、非谓语、从句", desc: "修饰名词或代词，可以放在名词前面，也可以后置。" },
+  { k: "adv", n: "状语", en: "Adverbial", q: "何时 / 何地 / 为何 / 怎样", src: "副词、介词短语、非谓语、从句", desc: "修饰动词、形容词、副词或整句，说明时间、地点、原因、目的等。" },
+  { k: "comp", n: "补语", en: "Complement", q: "宾语怎么样 / 做什么", src: "形容词、名词、不定式、分词", desc: "补充说明宾语，和宾语在逻辑上构成「主语 + 谓语」的关系，也叫宾语补足语。" }
+];
+
+window.__YZ__.patterns = [
+  { f: "主 + 谓", en: "S + V", ex: "Everybody smiled.", zh: "大家都笑了。" },
+  { f: "主 + 谓 + 宾", en: "S + V + O", ex: "She reads books.", zh: "她读书。" },
+  { f: "主 + 谓 + 双宾", en: "S + V + IO + DO", ex: "He gave me a book.", zh: "他给了我一本书。" },
+  { f: "主 + 谓 + 宾 + 宾补", en: "S + V + O + C", ex: "We keep the room clean.", zh: "我们保持房间干净。" },
+  { f: "主 + 系 + 表", en: "S + V + P", ex: "She is a teacher.", zh: "她是一名老师。" }
+];
+
+window.__YZ__.sentences = [
+  {
+    id: "s0", en: "I have lived here for five years.", zh: "我在这里住了五年了。",
+    tokens: [
+      { t: "I", r: "subj", s: "人称代词主格，动作的发出者" },
+      { t: "have lived", r: "verb", s: "谓语：现在完成时（have + 过去分词），动作从过去持续到现在" },
+      { t: "here", r: "adv", s: "地点状语，说明住在哪里" },
+      { t: "for five years", r: "adv", s: "时间状语，for + 时间段表示持续了多久" }
+    ]
+  },
+  {
+    id: "s1", en: "The tall boy reads interesting books every day.", zh: "那个高个子男孩每天读有趣的书。",
+    tokens: [
+      { t: "The tall boy", r: "subj", s: "tall 是定语，修饰 boy" },
+      { t: "reads", r: "verb", s: "第三人称单数谓语" },
+      { t: "interesting books", r: "obj", s: "interesting 是定语，修饰 books" },
+      { t: "every day", r: "adv", s: "时间状语" }
+    ]
+  },
+  {
+    id: "s2", en: "She is a careful teacher.", zh: "她是一位细心的老师。",
+    tokens: [
+      { t: "She", r: "subj", s: "代词作主语" },
+      { t: "is", r: "verb", s: "系动词" },
+      { t: "a careful teacher", r: "pred", s: "careful 是定语，修饰 teacher" }
+    ]
+  },
+  {
+    id: "s3", en: "My mother bought me a new bike yesterday.", zh: "我妈妈昨天给我买了一辆新自行车。",
+    tokens: [
+      { t: "My mother", r: "subj", s: "my 是定语，修饰 mother" },
+      { t: "bought", r: "verb", s: "buy 的过去式" },
+      { t: "me", r: "obj", s: "间接宾语（给谁）" },
+      { t: "a new bike", r: "obj", s: "直接宾语（给什么），new 是定语" },
+      { t: "yesterday", r: "adv", s: "时间状语" }
+    ]
+  },
+  {
+    id: "s4", en: "We must keep the classroom clean.", zh: "我们必须保持教室干净。",
+    tokens: [
+      { t: "We", r: "subj", s: "代词作主语" },
+      { t: "must keep", r: "verb", s: "情态动词 + 动词原形" },
+      { t: "the classroom", r: "obj", s: "keep 的宾语" },
+      { t: "clean", r: "comp", s: "形容词作宾语补足语" }
+    ]
+  },
+  {
+    id: "s5", en: "The girl in red is my sister.", zh: "穿红衣服的那个女孩是我妹妹。",
+    tokens: [
+      { t: "The girl in red", r: "subj", s: "in red 是介词短语作后置定语" },
+      { t: "is", r: "verb", s: "系动词" },
+      { t: "my sister", r: "pred", s: "名词短语作表语" }
+    ]
+  },
+  {
+    id: "s6", en: "To learn English well is not easy.", zh: "学好英语并不容易。",
+    tokens: [
+      { t: "To learn English well", r: "subj", s: "不定式短语作主语" },
+      { t: "is", r: "verb", s: "系动词" },
+      { t: "not easy", r: "pred", s: "easy 是形容词，not 修饰它" }
+    ]
+  },
+  {
+    id: "s7", en: "The teacher asked us to hand in the homework on time.", zh: "老师要求我们按时交作业。",
+    tokens: [
+      { t: "The teacher", r: "subj", s: "动作的发出者" },
+      { t: "asked", r: "verb", s: "ask 的过去式" },
+      { t: "us", r: "obj", s: "ask 的宾语" },
+      { t: "to hand in the homework", r: "comp", s: "不定式短语作宾语补足语" },
+      { t: "on time", r: "adv", s: "时间状语" }
+    ]
+  },
+  {
+    id: "s8", en: "Reading good books makes people wise.", zh: "读好书让人明智。",
+    tokens: [
+      { t: "Reading good books", r: "subj", s: "动名词短语作主语" },
+      { t: "makes", r: "verb", s: "谓语动词" },
+      { t: "people", r: "obj", s: "make 的宾语" },
+      { t: "wise", r: "comp", s: "形容词作宾语补足语" }
+    ]
+  }
+];
+
+window.__YZ__.clauseTypes = [
+{
+  id: "noun", name: "名词性从句", en: "Noun Clauses", tag: "把一句话当名词用",
+  intro: "名词性从句就是「把一句话当名词用」：它在句子里可以当主语、宾语、表语或同位语。四种从句的引导词差不多，差别只在它站在什么位置上。",
+  subs: [
+    {
+      name: "主语从句", en: "Subject Clause",
+      conjs: ["that", "whether", "what", "who", "where", "when", "why", "how"],
+      examples: [
+        { en: "What she said surprised us all.", zh: "她说的话让我们都很吃惊。" },
+        { en: "Whether he will come is still unknown.", zh: "他会不会来，目前还不清楚。" },
+        { en: "It is important that we should keep calm.", zh: "保持冷静很重要。" }
+      ],
+      note: "<b>要点：</b>主语从句作主语时，谓语用单数。从句太长时，常用 it 作形式主语，把从句放到句末（It is important that …）。"
+    },
+    {
+      name: "宾语从句", en: "Object Clause",
+      conjs: ["that", "whether / if", "what", "who", "where", "when", "why", "how"],
+      examples: [
+        { en: "I don't know whether he will come.", zh: "我不知道他会不会来。" },
+        { en: "She asked where I lived.", zh: "她问我住在哪里。" },
+        { en: "I think that he is right.", zh: "我认为他是对的。" }
+      ],
+      note: "<b>要点：</b>宾语从句用陈述语序（连接词 + 主语 + 谓语）；主句是过去时，从句的时态要跟着后移。"
+    },
+    {
+      name: "表语从句", en: "Predicative Clause",
+      conjs: ["that", "whether", "what", "because", "why", "how"],
+      examples: [
+        { en: "The problem is that we don't have enough time.", zh: "问题是我们时间不够。" },
+        { en: "That's why I was late.", zh: "那就是我迟到的原因。" },
+        { en: "The question is whether we should go on.", zh: "问题是我们要不要继续下去。" }
+      ],
+      note: "<b>要点：</b>表语从句跟在系动词 be 后面，说明主语是什么或怎么样。"
+    },
+    {
+      name: "同位语从句", en: "Appositive Clause",
+      conjs: ["that", "whether", "when", "where", "how"],
+      examples: [
+        { en: "The news that our team won excited everyone.", zh: "我们队获胜的消息让大家都兴奋起来。" },
+        { en: "I have no idea when he will arrive.", zh: "我不知道他什么时候到。" },
+        { en: "The fact that he lied made us angry.", zh: "他撒了谎这件事让我们很生气。" }
+      ],
+      note: "<b>要点：</b>同位语从句解释前面抽象名词（news / idea / fact / hope）的具体内容；that 不作成分，一般不能省略。"
+    }
+  ],
+  notes: [
+    "whether 和 if 在宾语从句里通常可以互换；在主语从句、表语从句、同位语从句里只用 whether。"
+  ],
+  errors: [
+    { bad: "I don't know where is he.", good: "I don't know where he is.", why: "宾语从句用陈述语序：连接词后面先主语、后谓语。" },
+    { bad: "Please tell me what do you want.", good: "Please tell me what you want.", why: "宾语从句不用疑问语序。" },
+    { bad: "Whether he will come are not known.", good: "Whether he will come is not known.", why: "主语从句作主语，谓语用单数。" }
+  ]
+},
+{
+  id: "rel", name: "定语从句", en: "Relative Clauses", tag: "修饰前面的名词",
+  intro: "定语从句就是「跟在名词后面、修饰这个名词的一句话」。被修饰的名词叫先行词，引导从句的词叫关系词。",
+  relRows: [
+    { h: "who", c: "指人", f: "主语 / 宾语", e: "The man who is standing there is my uncle." },
+    { h: "whom", c: "指人", f: "宾语", e: "The girl whom we met yesterday is my cousin." },
+    { h: "whose", c: "指人或物", f: "定语（……的）", e: "She lives in a house whose windows face south." },
+    { h: "which", c: "指物", f: "主语 / 宾语", e: "This is the book which I bought yesterday." },
+    { h: "that", c: "指人或物", f: "主语 / 宾语", e: "The film that we saw last night was moving." },
+    { h: "when", c: "指时间", f: "时间状语", e: "I still remember the day when we met." },
+    { h: "where", c: "指地点", f: "地点状语", e: "This is the school where my father works." },
+    { h: "why", c: "指原因", f: "原因状语", e: "This is the reason why he was late." }
+  ],
+  subs: [
+    {
+      name: "限制性定语从句", en: "Restrictive",
+      conjs: ["紧跟先行词", "去掉后句意不完整", "作宾语时可省略"],
+      examples: [
+        { en: "The man who is standing there is my uncle.", zh: "站在那里的那个人是我叔叔。" },
+        { en: "This is the book that I bought yesterday.", zh: "这就是我昨天买的那本书。" }
+      ],
+      note: "<b>要点：</b>先行词是人用 who / that，是物用 which / that；关系代词在从句中作宾语时可以省略。"
+    },
+    {
+      name: "非限制性定语从句", en: "Non-restrictive",
+      conjs: ["用逗号隔开", "不用 that", "只是补充说明"],
+      examples: [
+        { en: "My father, who is a doctor, works very hard.", zh: "我父亲是医生，他工作很努力。" },
+        { en: "Beijing, which is the capital of China, is a beautiful city.", zh: "北京是中国的首都，是一座美丽的城市。" }
+      ],
+      note: "<b>要点：</b>非限制性定语从句只是补充信息，去掉不影响主句的意思；修饰整个主句时用 which / as。"
+    }
+  ],
+  notes: [
+    "介词提前时，指物用 which，指人用 whom：the house in which he lives；the man to whom I spoke。",
+    "关系代词在从句中作宾语时可以省略：the book (that) I bought。",
+    "先行词被 all / every / the only / 序数词或形容词的比较级、-est 形式修饰时，关系代词习惯用 that。"
+  ],
+  errors: [
+    { bad: "This is the house where I visited last week.", good: "This is the house which I visited last week.", why: "关系词在从句中作 visited 的宾语，用 which / that，不用 where。" },
+    { bad: "He is the boy who his father is a doctor.", good: "He is the boy whose father is a doctor.", why: "表示「……的」这种所属关系，用 whose。" },
+    { bad: "My father, that is a doctor, works very hard.", good: "My father, who is a doctor, works very hard.", why: "非限制性定语从句不用 that，指人用 who。" }
+  ]
+},
+{
+  id: "adv", name: "状语从句", en: "Adverbial Clauses", tag: "说明时间、条件、原因等",
+  intro: "状语从句就是「拿一整句话当状语」，说明主句的时间、地点、原因、目的、结果、条件、让步、方式或比较。九类各记住一两个引导词就够用。",
+  subs: [
+    {
+      name: "时间状语从句", en: "Time",
+      conjs: ["when", "while", "as", "before", "after", "until", "as soon as", "since"],
+      examples: [
+        { en: "When the phone rang, I was cooking.", zh: "手机响的时候，我正在做饭。" },
+        { en: "I will call you as soon as I arrive.", zh: "我一到就打给你。" }
+      ],
+      note: "<b>要点：</b>主句是一般将来时，时间状语从句用一般现在时（主将从现）。"
+    },
+    {
+      name: "地点状语从句", en: "Place",
+      conjs: ["where", "wherever"],
+      examples: [
+        { en: "Wherever you go, keep a smile on your face.", zh: "无论走到哪里，都要面带微笑。" },
+        { en: "Put the book where it was.", zh: "把书放回原处。" }
+      ],
+      note: "<b>要点：</b>where 前面没有先行词，它引导的就是地点状语从句（有先行词就是定语从句）。"
+    },
+    {
+      name: "原因状语从句", en: "Cause",
+      conjs: ["because", "since", "as"],
+      examples: [
+        { en: "He didn't come because he was ill.", zh: "他没来，因为他病了。" },
+        { en: "Since you are free, let's go for a walk.", zh: "既然你有空，我们去散散步吧。" }
+      ],
+      note: "<b>要点：</b>because 与 so 不能同时出现在一个句子里。"
+    },
+    {
+      name: "目的状语从句", en: "Purpose",
+      conjs: ["so that", "in order that"],
+      examples: [
+        { en: "Speak louder so that everyone can hear you.", zh: "大声点，让每个人都能听到你。" },
+        { en: "She got up early so that she could catch the early bus.", zh: "她起得很早，为的是赶上早班车。" }
+      ],
+      note: "<b>要点：</b>目的状语从句里常带情态动词 can / could / may / might。"
+    },
+    {
+      name: "结果状语从句", en: "Result",
+      conjs: ["so … that", "such … that"],
+      examples: [
+        { en: "He was so tired that he fell asleep at once.", zh: "他太累了，结果立刻就睡着了。" },
+        { en: "It was such a cold day that we stayed at home.", zh: "天气那么冷，我们就待在家里了。" }
+      ],
+      note: "<b>要点：</b>so 修饰形容词或副词，such 修饰名词：so tall a boy = such a tall boy。"
+    },
+    {
+      name: "条件状语从句", en: "Condition",
+      conjs: ["if", "unless", "as long as"],
+      examples: [
+        { en: "If it rains tomorrow, we will stay at home.", zh: "如果明天下雨，我们就待在家里。" },
+        { en: "You will fail the exam unless you work hard.", zh: "除非你努力，否则考试会不及格。" }
+      ],
+      note: "<b>要点：</b>条件状语从句也用主将从现；unless 相当于 if … not。"
+    },
+    {
+      name: "让步状语从句", en: "Concession",
+      conjs: ["although", "though", "even if", "even though", "no matter how"],
+      examples: [
+        { en: "Although he is young, he knows a lot.", zh: "虽然他年纪小，但他懂很多。" },
+        { en: "No matter how hard it is, don't give up.", zh: "无论多难，都不要放弃。" }
+      ],
+      note: "<b>要点：</b>although / though 和 but 不能连用，可以和 yet / still 呼应。"
+    },
+    {
+      name: "方式状语从句", en: "Manner",
+      conjs: ["as", "as if", "as though"],
+      examples: [
+        { en: "Do as the teacher tells you.", zh: "照老师说的做。" },
+        { en: "He speaks as if he knew everything.", zh: "他说起话来好像什么都懂。" }
+      ],
+      note: "<b>要点：</b>as if 后面常用虚拟语气（与事实相反时用过去式）。"
+    },
+    {
+      name: "比较状语从句", en: "Comparison",
+      conjs: ["than", "as … as", "the more … the more"],
+      examples: [
+        { en: "He runs faster than I do.", zh: "他跑得比我快。" },
+        { en: "She is as tall as her mother.", zh: "她和她妈妈一样高。" },
+        { en: "The more you practice, the better you will be.", zh: "你练得越多，就会越好。" }
+      ],
+      note: "<b>要点：</b>than 前后比较的对象要一致；as … as 中间用原级。"
+    }
+  ],
+  notes: [],
+  errors: [
+    { bad: "Although he was tired, but he kept working.", good: "Although he was tired, he kept working.", why: "although 和 but 不能同时使用，留一个就好。" },
+    { bad: "If it will rain tomorrow, we will stay at home.", good: "If it rains tomorrow, we will stay at home.", why: "条件、时间状语从句用一般现在时代替将来（主将从现）。" },
+    { bad: "It is so a nice day that we want to go out.", good: "It is such a nice day that we want to go out.", why: "名词前用 such，形容词或副词前用 so。" }
+  ]
+}
+];
+
+window.__YZ__.nonfinite = [
+{
+  id: "todo", form: "to do", cn: "动词不定式", en: "Infinitive",
+  meaning: ["将来", "目的", "具体某一次"], voice: "主动（被动式：to be done）",
+  fns: ["主语", "宾语", "表语", "定语", "状语", "宾补"],
+  examples: [
+    { fn: "主语", en: "To learn a language well takes time.", zh: "学好一门语言需要时间。" },
+    { fn: "宾语", en: "I want to buy a new phone.", zh: "我想买一部新手机。" },
+    { fn: "定语", en: "She has a lot of work to do.", zh: "她有很多工作要做。" },
+    { fn: "状语", en: "He got up early to catch the early bus.", zh: "他早起去赶早班车。" },
+    { fn: "宾补", en: "The teacher asked us to hand in the homework on time.", zh: "老师让我们按时交作业。" }
+  ],
+  colloc: "后接 to do 的常用动词：want / hope / decide / plan / agree / refuse / learn / promise / manage",
+  note: "不定式常表目的或将要发生的事；否定式是 not to do。"
+},
+{
+  id: "doing", form: "doing", cn: "动名词 / 现在分词", en: "Gerund / Present Participle",
+  meaning: ["主动", "进行", "习惯性动作"], voice: "主动（被动式：being done）",
+  fns: ["主语", "宾语", "表语", "定语", "状语", "宾补"],
+  examples: [
+    { fn: "主语", en: "Swimming is good exercise.", zh: "游泳是很好的运动。" },
+    { fn: "宾语", en: "I enjoy listening to music.", zh: "我喜欢听音乐。" },
+    { fn: "定语", en: "The boy sitting under the tree is my brother.", zh: "坐在树下的那个男孩是我弟弟。" },
+    { fn: "状语", en: "He stood at the door, waiting for his friend.", zh: "他站在门口，等着朋友。" },
+    { fn: "表语", en: "Her job is teaching English.", zh: "她的工作是教英语。" }
+  ],
+  colloc: "后接 doing 的常用动词：enjoy / finish / mind / practice / suggest / avoid / keep；介词后也用 doing：look forward to doing、be good at doing",
+  note: "动名词更像名词，现在分词更像形容词或副词；形式一样，看它在句子里干什么。"
+},
+{
+  id: "done", form: "done", cn: "过去分词", en: "Past Participle",
+  meaning: ["被动", "完成"], voice: "被动",
+  fns: ["定语", "状语", "表语", "宾补"],
+  examples: [
+    { fn: "定语", en: "The book written by Lu Xun is worth reading.", zh: "鲁迅写的那本书值得一读。" },
+    { fn: "状语", en: "Seen from the hill, the city looks beautiful.", zh: "从山上看，这座城市很美。" },
+    { fn: "表语", en: "The door is closed.", zh: "门关着。" },
+    { fn: "宾补", en: "I had my hair cut yesterday.", zh: "我昨天理了发。" }
+  ],
+  colloc: "不及物动词的过去分词只表完成：fallen leaves 落叶、the risen sun 升起的太阳",
+  note: "过去分词和主语是被动关系：Seen from the hill = When the city is seen from the hill。"
+}
+];
+
+window.__YZ__.nfCompare = [
+  { f: "to do", voice: "主动", time: "将来 / 目的", fn: "主、宾、表、定、状、补", ex: "I have a lot of work to do." },
+  { f: "doing", voice: "主动", time: "进行", fn: "主、宾、表、定、状、补", ex: "The boy sitting there is my brother." },
+  { f: "done", voice: "被动", time: "完成", fn: "定、状、表、补", ex: "The book written by Lu Xun is popular." }
+];
+
+window.__YZ__.nfSame = {
+  q: "The problem ___ at the meeting is important.",
+  rows: [
+    { form: "to do", fill: "to be discussed", sub: "被动式 to be done · 将要", en: "The problem to be discussed at the meeting is important.", zh: "会上将要讨论的问题很重要。" },
+    { form: "doing", fill: "being discussed", sub: "被动式 being done · 正在", en: "The problem being discussed at the meeting is important.", zh: "会上正在讨论的问题很重要。" },
+    { form: "done", fill: "discussed", sub: "过去分词 · 已经完成", en: "The problem discussed at the meeting is important.", zh: "会上已经讨论过的问题很重要。" }
+  ]
+};
+
+window.__YZ__.nfErrors = [
+  { bad: "I'm looking forward to see you.", good: "I'm looking forward to seeing you.", why: "look forward to 里的 to 是介词，后面接动词-ing。" },
+  { bad: "He avoided to answer the question.", good: "He avoided answering the question.", why: "avoid 后面只接动名词。" },
+  { bad: "The film is very interesting and I am interesting in it.", good: "The film is very interesting and I am interested in it.", why: "interesting 表「令人感兴趣的」，interested 表「（人）感到有兴趣的」。" },
+  { bad: "The girl stood there, cried.", good: "The girl stood there, crying.", why: "伴随动作和主语是主动关系，用现在分词。" }
+];
+
+window.__YZ__.words = [
+{
+  id: "noun", n: "名词", en: "Noun",
+  duty: "表示人、事物、地点或抽象概念的名称。",
+  ex: ["student", "city", "water", "idea"],
+  sent: { en: "The teacher gave us some advice.", zh: "老师给了我们一些建议。" },
+  point: "分可数名词（有单复数）和不可数名词（没有复数）；所有格用 's 或 of 表示：Tom's book、the door of the room。"
+},
+{
+  id: "pron", n: "代词", en: "Pronoun",
+  duty: "代替名词，避免重复。",
+  ex: ["I", "you", "he", "my", "myself", "this", "some", "who"],
+  sent: { en: "She bought herself a present.", zh: "她给自己买了一份礼物。" },
+  point: "人称代词主格作主语、宾格作宾语；形容词性物主代词后面接名词，名词性物主代词单独使用：my book → mine。"
+},
+{
+  id: "art", n: "冠词", en: "Article",
+  duty: "放在名词前，说明名词所指的范围。",
+  ex: ["a", "an", "the"],
+  sent: { en: "I saw a cat in the garden. The cat was black.", zh: "我在花园里看到一只猫。那只猫是黑色的。" },
+  point: "a / an 表泛指，an 用在元音音素开头的词前；the 表特指；play the piano 这类乐器名词前加 the，the sun 这类独一无二的事物前也用 the。"
+},
+{
+  id: "adj", n: "形容词", en: "Adjective",
+  duty: "修饰名词或代词，说明它的性质、特征。",
+  ex: ["happy", "tall", "important", "Chinese"],
+  sent: { en: "It was a quiet and peaceful village.", zh: "那是一个安静祥和的村庄。" },
+  point: "作定语修饰名词，作表语跟在系动词后；多数形容词有比较级 -er 和 -est 形式：tall → taller → tallest。"
+},
+{
+  id: "adv", n: "副词", en: "Adverb",
+  duty: "修饰动词、形容词、其他副词或整个句子。",
+  ex: ["quickly", "very", "always", "here", "carefully"],
+  sent: { en: "He speaks English very fluently.", zh: "他英语说得很流利。" },
+  point: "修饰动词常放句末；频度副词放在实义动词前、be 动词后：He always gets up early. / She is always late。"
+},
+{
+  id: "prep", n: "介词", en: "Preposition",
+  duty: "表示它后面的词与别的词之间的关系（时间、地点、方式等）。",
+  ex: ["in", "on", "at", "for", "with", "by", "from"],
+  sent: { en: "The meeting is at three in the afternoon.", zh: "会议在下午三点。" },
+  point: "介词后面接名词、代词宾格或动名词；in / on / at 表时间和地点各有分工：at 用在点，on 用在面，in 用在大范围。"
+},
+{
+  id: "conj", n: "连词", en: "Conjunction",
+  duty: "连接词、短语或句子。",
+  ex: ["and", "but", "or", "so", "because", "although", "if"],
+  sent: { en: "She was tired, but she kept working.", zh: "她很累，但她继续工作。" },
+  point: "并列连词 and / but / or / so 连接同等的成分；从属连词 because / although / if 引导从句。"
+},
+{
+  id: "verb", n: "动词", en: "Verb",
+  duty: "表示动作或状态，是句子的核心。",
+  ex: ["run", "be", "have", "can", "do", "seem"],
+  sent: { en: "They are playing football on the playground.", zh: "他们正在操场上踢足球。" },
+  point: "分实义动词、系动词、助动词、情态动词四类；有时态、语态和人称的变化，是变形的重头戏。"
+},
+{
+  id: "num", n: "数词", en: "Numeral",
+  duty: "表示数目或顺序。",
+  ex: ["one", "two", "ten", "hundred", "second", "third"],
+  sent: { en: "There are twenty students in the classroom.", zh: "教室里有二十名学生。" },
+  point: "基数词表数量，序数词表顺序；hundred / thousand 前面有具体数字时，词尾不加 -s。"
+},
+{
+  id: "interj", n: "感叹词", en: "Interjection",
+  duty: "表示说话时的惊奇、喜悦、悲伤等情绪。",
+  ex: ["Oh", "Wow", "Hello", "Oops", "Alas"],
+  sent: { en: "Wow! What a beautiful garden!", zh: "哇！多漂亮的花园啊！" },
+  point: "位置灵活，常放在句首，用逗号或感叹号隔开，不充当句子成分。"
+}
+];
+
+window.__YZ__.adverbials = [
+{
+  id: "time", n: "时间", en: "Time", q: "什么时候？",
+  words: ["at six", "every morning", "yesterday", "after lunch", "until sunset"],
+  examples: [
+    { en: "I get up at six every morning.", zh: "我每天早上六点起床。" },
+    { en: "We stayed at the beach until sunset.", zh: "我们在海滩一直待到日落。" }
+  ],
+  pos: "多在句末，也可放句首强调：Every morning I get up at six."
+},
+{
+  id: "place", n: "地点", en: "Place", q: "在哪里？",
+  words: ["in a small village", "at school", "here", "on the desk"],
+  examples: [
+    { en: "She lives in a small village.", zh: "她住在一个小村庄里。" },
+    { en: "The children are playing on the playground.", zh: "孩子们正在操场上玩。" }
+  ],
+  pos: "多在句末；here / there 等地点副词放句首时，句子可以倒装。"
+},
+{
+  id: "cause", n: "原因", en: "Cause", q: "为什么？",
+  words: ["because of the rain", "for this reason", "because he was ill"],
+  examples: [
+    { en: "He stayed at home because of the heavy rain.", zh: "因为下大雨，他待在家里。" },
+    { en: "Because he was ill, he didn't go to school.", zh: "因为他病了，所以没去上学。" }
+  ],
+  pos: "because of 后接名词或短语，because 后接句子；原因状语多在句末，也可放句首。"
+},
+{
+  id: "purpose", n: "目的", en: "Purpose", q: "为了什么？",
+  words: ["to catch the early bus", "in order to enter", "so as to save time"],
+  examples: [
+    { en: "She got up early to catch the early bus.", zh: "她早起去赶早班车。" },
+    { en: "He studies hard in order to enter a good university.", zh: "他努力学习，为了考上一所好大学。" }
+  ],
+  pos: "常放句末，也可放句首：To catch the early bus, she got up early."
+},
+{
+  id: "result", n: "结果", en: "Result", q: "结果怎样？",
+  words: ["so … that", "such … that", "too … to", "enough to"],
+  examples: [
+    { en: "He was so careless that he made a mistake.", zh: "他太粗心了，结果出了错。" },
+    { en: "She spoke so fast that I couldn't follow her.", zh: "她说得太快，我跟不上。" }
+  ],
+  pos: "so / such … that 引导结果状语从句，放在主句之后。"
+},
+{
+  id: "condition", n: "条件", en: "Condition", q: "在什么条件下？",
+  words: ["if it rains", "unless you hurry", "as long as you try"],
+  examples: [
+    { en: "If you work hard, you will make progress.", zh: "只要你努力，就会取得进步。" },
+    { en: "You can borrow the book as long as you return it on time.", zh: "只要你按时归还，就可以借这本书。" }
+  ],
+  pos: "条件状语从句可放句首或句末；放句首时用逗号隔开，常用一般现在时表将来。"
+},
+{
+  id: "concession", n: "让步", en: "Concession", q: "尽管怎样？",
+  words: ["although …", "even though …", "in spite of the rain"],
+  examples: [
+    { en: "Although it was raining, we went out.", zh: "虽然下着雨，我们还是出去了。" },
+    { en: "Even though he was tired, he finished the work.", zh: "尽管他很累，还是完成了工作。" }
+  ],
+  pos: "although / though 引导从句；in spite of 后面接名词或动名词。"
+},
+{
+  id: "manner", n: "方式", en: "Manner", q: "怎样地？",
+  words: ["slowly", "as if …", "by bus", "with care"],
+  examples: [
+    { en: "The old man walked slowly along the river.", zh: "老人沿着河边慢慢地走。" },
+    { en: "She looked at me as if she knew me.", zh: "她看着我，好像认识我似的。" }
+  ],
+  pos: "方式状语多在句末；方式状语从句常由 as / as if 引导。"
+},
+{
+  id: "comparison", n: "比较", en: "Comparison", q: "和谁比？",
+  words: ["than", "as … as", "not so … as"],
+  examples: [
+    { en: "She sings better than her sister.", zh: "她唱得比她姐姐好。" },
+    { en: "He is as careful as his father.", zh: "他和他父亲一样细心。" }
+  ],
+  pos: "比较状语一般紧跟在被比较的词后面；than 前后比较的对象要一致。"
+}
+];
+
+window.__YZ__.advPos = [
+  { t: "句末", d: "时间、地点、方式、目的、原因、结果", ex: "I met him at the station yesterday." },
+  { t: "句首", d: "时间、原因、条件、让步（强调或承接上文）", ex: "If it rains tomorrow, we will stay at home." },
+  { t: "实义动词前 / be 动词后", d: "频度副词 always / usually / often / never", ex: "She is always late." }
+];
+
+window.__YZ__.errors = [
+  { id: 1, tag: "主谓一致", bad: "The number of students are increasing.", good: "The number of students is increasing.", why: "the number of 表示「……的数量」，谓语用单数；a number of 表示「许多」，谓语才用复数。" },
+  { id: 2, tag: "主谓一致", bad: "Everyone have a ticket.", good: "Everyone has a ticket.", why: "everyone / everybody 作主语，谓语用单数。" },
+  { id: 3, tag: "冠词", bad: "He plays piano very well.", good: "He plays the piano very well.", why: "play 后接乐器名词要加 the；接球类名词不加：play football。" },
+  { id: 4, tag: "冠词", bad: "I saw a elephant in the zoo.", good: "I saw an elephant in the zoo.", why: "elephant 以元音音素开头，用 an。" },
+  { id: 5, tag: "时态", bad: "I have seen him yesterday.", good: "I saw him yesterday.", why: "yesterday 是明确的过去时间，用一般过去时，不用现在完成时。" },
+  { id: 6, tag: "时态", bad: "When I got home, my mother has cooked dinner.", good: "When I got home, my mother had cooked dinner.", why: "过去的过去用过去完成时：妈妈做饭在「我到家」之前。" },
+  { id: 7, tag: "非谓语", bad: "I enjoy to read books.", good: "I enjoy reading books.", why: "enjoy 后面只接动名词。" },
+  { id: 8, tag: "非谓语", bad: "I'm looking forward to see you.", good: "I'm looking forward to seeing you.", why: "look forward to 里的 to 是介词，后面接动词-ing。" },
+  { id: 9, tag: "介词", bad: "He married with her last year.", good: "He married her last year.", why: "marry 是及物动词，直接接人，不加 with。" },
+  { id: 10, tag: "代词", bad: "Me and my friend went to the cinema.", good: "My friend and I went to the cinema.", why: "作主语用主格 I；并列时把 I 放在后面。" },
+  { id: 11, tag: "比较", bad: "This book is more better than that one.", good: "This book is better than that one.", why: "better 本身已经是比较级，前面不能再加 more。" },
+  { id: 12, tag: "宾语从句", bad: "Do you know where is the station?", good: "Do you know where the station is?", why: "宾语从句用陈述语序：连接词后面先主语、后谓语。" },
+  { id: 13, tag: "连词", bad: "Although he is young, but he knows a lot.", good: "Although he is young, he knows a lot.", why: "although 和 but 不能同时出现，留一个就好。" },
+  { id: 14, tag: "词形", bad: "He drives very careful.", good: "He drives very carefully.", why: "修饰动词 drives 要用副词 carefully。" },
+  { id: 15, tag: "名词", bad: "There are much books on the desk.", good: "There are many books on the desk.", why: "books 是可数名词复数，用 many；much 修饰不可数名词。" },
+  { id: 16, tag: "虚拟语气", bad: "If I was you, I would take the job.", good: "If I were you, I would take the job.", why: "与现在事实相反的假设，be 动词一律用 were。" }
+];
+
+</script>
+<script>
+(function () {
+'use strict';
+var D = window.__YZ__;
+var TENSES = D.tenses;
+var T_BY_ID = {}, T_MAP = {}, T_IDX = {};
+TENSES.forEach(function (t, i) { T_BY_ID[t.id] = t; T_MAP[t.time + '-' + t.aspect] = t; T_IDX[t.id] = i; });
+var TIMES = {}, ASPECTS = {};
+D.times.forEach(function (x) { TIMES[x.k] = x; });
+D.aspects.forEach(function (x) { ASPECTS[x.k] = x; });
+var ROLE = {};
+D.components.forEach(function (c) { ROLE[c.k] = c; });
+var W_BY_ID = {}, NF_BY_ID = {}, ADV_BY_ID = {}, C_BY_ID = {};
+D.words.forEach(function (w) { W_BY_ID[w.id] = w; });
+D.nonfinite.forEach(function (n) { NF_BY_ID[n.id] = n; });
+D.adverbials.forEach(function (a) { ADV_BY_ID[a.id] = a; });
+D.clauseTypes.forEach(function (c) { C_BY_ID[c.id] = c; });
+
+var SHORT = {
+  'present-simple': 'do / does', 'present-cont': 'am / is / are doing', 'present-perf': 'have / has done', 'present-pcont': 'have / has been doing',
+  'past-simple': 'did', 'past-cont': 'was / were doing', 'past-perf': 'had done', 'past-pcont': 'had been doing',
+  'future-simple': 'will do', 'future-cont': 'will be doing', 'future-perf': 'will have done', 'future-pcont': 'will have been doing',
+  'pfuture-simple': 'would do', 'pfuture-cont': 'would be doing', 'pfuture-perf': 'would have done', 'pfuture-pcont': 'would have been doing'
+};
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function stripTags(s) { return String(s).replace(/<[^>]+>/g, ''); }
+function hl(text, terms) {
+  var e = esc(text);
+  if (!terms || !terms.length) return e;
+  var pat = terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).filter(Boolean).join('|');
+  if (!pat) return e;
+  try { return e.replace(new RegExp('(' + pat + ')', 'gi'), '<mark>$1</mark>'); } catch (err) { return e; }
+}
+
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem('yz_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem('yz_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+var favs = store.get('fav', []); if (!Array.isArray(favs)) favs = [];
+var doneList = store.get('done', []); if (!Array.isArray(doneList)) doneList = [];
+
+/* ---------- item registry ---------- */
+var ITEMS = [];
+function reg(key, type, label, title, sub, route) { ITEMS.push({ key: key, type: type, label: label, title: title, sub: sub, route: route }); }
+TENSES.forEach(function (t) { reg('t:' + t.id, 'tense', '时态', t.name, t.en, '#/tenses/' + t.id); });
+D.words.forEach(function (w) { reg('w:' + w.id, 'word', '词类', w.n, w.en, '#/words/' + w.id); });
+D.clauseTypes.forEach(function (c) { reg('c:' + c.id, 'clause', '从句', c.name, c.en, '#/clauses/' + c.id); });
+D.nonfinite.forEach(function (n) { reg('n:' + n.id, 'nf', '非谓语', n.form, n.cn, '#/nonfinite/' + n.id); });
+D.adverbials.forEach(function (a) { reg('a:' + a.id, 'adv', '状语', a.n + '状语', a.en, '#/adv/' + a.id); });
+var ITEM_BY_KEY = {};
+ITEMS.forEach(function (i) { ITEM_BY_KEY[i.key] = i; });
+var GROUPS = [
+  { label: '时态', type: 'tense' }, { label: '词类', type: 'word' }, { label: '从句', type: 'clause' },
+  { label: '非谓语', type: 'nf' }, { label: '状语', type: 'adv' }
+];
+
+function isFav(key) { return favs.indexOf(key) >= 0; }
+function isDone(key) { return doneList.indexOf(key) >= 0; }
+function markHTML(key) {
+  var s = '';
+  if (isDone(key)) s += '<span class="d">\u2713</span>';
+  if (isFav(key)) s += '<span class="f">\u2605</span>';
+  return s;
+}
+function favLabel(on) { return on ? '\u2605 已收藏' : '\u2606 收藏'; }
+function doneLabel(on) { return on ? '\u2713 已学过' : '\u2713 标记学过'; }
+function toggleFav(key) {
+  var i = favs.indexOf(key);
+  if (i >= 0) { favs.splice(i, 1); store.set('fav', favs); toast('已取消收藏'); }
+  else { favs.push(key); store.set('fav', favs); toast('已加入收藏 \u2605'); }
+  syncMarks();
+}
+function toggleDone(key) {
+  var i = doneList.indexOf(key);
+  if (i >= 0) { doneList.splice(i, 1); store.set('done', doneList); toast('已取消「学过」'); }
+  else { doneList.push(key); store.set('done', doneList); toast('已标记学过 \u2713'); }
+  syncMarks();
+}
+function syncMarks() {
+  $all('[data-favbtn]').forEach(function (b) { var on = isFav(b.getAttribute('data-favbtn')); b.classList.toggle('on', on); b.innerHTML = favLabel(on); });
+  $all('[data-donebtn]').forEach(function (b) { var on = isDone(b.getAttribute('data-donebtn')); b.classList.toggle('on', on); b.innerHTML = doneLabel(on); });
+  $all('[data-keycell]').forEach(function (el) {
+    var k = el.getAttribute('data-keycell'); el.classList.toggle('done', isDone(k));
+    var tm = el.querySelector('.tm'); if (tm) tm.innerHTML = markHTML(k);
+  });
+  if (currentView === 'fav') paint('fav', '');
+  if (currentView === 'tenses' && !currentArg) { var p = $('#tlProg'); if (p) updateTenseProg(); }
+}
+function updateTenseProg() {
+  var n = TENSES.filter(function (t) { return isDone('t:' + t.id); }).length;
+  var pct = Math.round(n / TENSES.length * 100);
+  var bar = $('#tlProg i'), txt = $('#tlProgN');
+  if (bar) bar.style.width = pct + '%';
+  if (txt) txt.textContent = '已学 ' + n + ' / ' + TENSES.length;
+}
+function favDoneBtns(key) {
+  return '<button class="btn sm' + (isFav(key) ? ' on' : '') + '" data-favbtn="' + key + '" type="button">' + favLabel(isFav(key)) + '</button>' +
+    '<button class="btn sm' + (isDone(key) ? ' on' : '') + '" data-donebtn="' + key + '" type="button">' + doneLabel(isDone(key)) + '</button>';
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.className = 'on';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.className = ''; }, 1500);
+}
+
+/* ---------- header ---------- */
+var NAV = [['', '总览'], ['tenses', '时态时间轴'], ['parts', '句子成分'], ['clauses', '三大从句'], ['nonfinite', '非谓语'], ['words', '词类速查'], ['adv', '九类状语'], ['errors', '错题本'], ['star', '星图'], ['fav', '收藏进度']];
+var LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="#1F3A5F"/><path d="M8 4v18M13 4v18M18 4v18M4 8h18M4 13h18M4 18h18" stroke="#FBFAF6" stroke-width="1.2" opacity=".5"/><rect x="13.7" y="8.7" width="3.6" height="3.6" fill="#FFD84D"/></svg>';
+var SICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.4 13.4L17.2 17.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function buildHeader() {
+  var nav = NAV.map(function (n) { return '<button type="button" data-nav="' + n[0] + '">' + n[1] + '</button>'; }).join('');
+  $('#top').innerHTML = '<div class="top-in">' +
+    '<button type="button" class="brand" data-nav="" aria-label="回到总览">' + LOGO + '<b>语织</b><i>英语语法认知系统 · v1.0</i></button>' +
+    '<nav class="nav" id="nav" aria-label="模块导航">' + nav + '</nav>' +
+    '<div class="top-act"><button type="button" class="icon-btn" id="btnSearch" title="搜索" aria-label="搜索">' + SICON + '</button></div>' +
+    '</div>';
+}
+function setNav(v) {
+  $all('#nav button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-nav') === v); });
+}
+
+/* ---------- routing state ---------- */
+var currentView = '', currentArg = '', modalId = null, scrollMem = 0, lastView = null;
+var curSent = 0, guessMode = false, errTag = 'all', searchQ = '', starFocus = null, starNarrow = null;
+var searchTerms = [];
+
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+function parseHash() {
+  var h = location.hash || '#/';
+  h = h.replace(/^#\/?/, '');
+  try { h = decodeURIComponent(h); } catch (e) { }
+  var parts = h.split('/');
+  return { view: parts[0] || '', arg: parts.slice(1).join('/') || '' };
+}
+var VIEWS = { '': 1, tenses: 1, parts: 1, clauses: 1, nonfinite: 1, words: 1, adv: 1, errors: 1, star: 1, fav: 1, search: 1 };
+
+function paint(v, arg) {
+  var el = $('#view');
+  var html;
+  if (v === '') html = viewHome();
+  else if (v === 'tenses') html = viewTenses();
+  else if (v === 'parts') html = viewParts();
+  else if (v === 'clauses') html = viewClauses(arg);
+  else if (v === 'nonfinite') html = viewNonfinite();
+  else if (v === 'words') html = viewWords();
+  else if (v === 'adv') html = viewAdv();
+  else if (v === 'errors') html = viewErrors();
+  else if (v === 'star') html = viewStar();
+  else if (v === 'fav') html = viewFav();
+  else if (v === 'search') html = viewSearch();
+  else html = viewHome();
+  el.innerHTML = html;
+  el.setAttribute('data-view', v);
+  setNav(v);
+  if (v === 'search') { var inp = $('#sInput'); if (inp) { inp.value = searchQ; doSearch(); } }
+}
+function repaint() {
+  var y = window.pageYOffset;
+  paint(currentView, currentArg);
+  window.scrollTo(0, y);
+}
+function flash(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  setTimeout(function () { try { el.scrollIntoView({ block: 'center' }); } catch (e) { el.scrollIntoView(); } }, 20);
+}
+function route() {
+  var r = parseHash();
+  var v = r.view || '', arg = r.arg || '';
+  if (!VIEWS[v]) { v = ''; arg = ''; }
+  if (v === 'errors' && arg) errTag = 'all';
+  if (v !== 'tenses' || !arg) closeModal();
+  currentView = v; currentArg = arg;
+  paint(v, arg);
+  if (v === 'tenses') {
+    if (arg) openModal(arg);
+    window.scrollTo(0, scrollMem || 0);
+  } else {
+    window.scrollTo(0, 0);
+    if (arg) {
+      if (v === 'nonfinite') flash('nf-' + arg);
+      else if (v === 'words') flash('w-' + arg);
+      else if (v === 'adv') flash('a-' + arg);
+      else if (v === 'errors') flash('e-' + arg);
+    }
+  }
+  lastView = v;
+}
+
+/* ---------- modal ---------- */
+function openModal(id) {
+  var t = T_BY_ID[id];
+  if (!t) { closeModal(); return; }
+  var s = $('#sheet');
+  s.innerHTML = tenseModalHTML(t);
+  s.scrollTop = 0;
+  $('#mask').hidden = false;
+  document.body.style.overflow = 'hidden';
+  modalId = id;
+}
+function closeModal() {
+  var m = $('#mask');
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  $('#sheet').innerHTML = '';
+  document.body.style.overflow = '';
+  modalId = null;
+}
+function tenseModalHTML(t) {
+  var idx = T_IDX[t.id];
+  var prev = TENSES[(idx + TENSES.length - 1) % TENSES.length];
+  var next = TENSES[(idx + 1) % TENSES.length];
+  var key = 't:' + t.id;
+  var h = '<button class="m-x" type="button" data-act="closeModal" aria-label="关闭">\u2715</button>';
+  h += '<p class="m-eyebrow">16 时态 · ' + TIMES[t.time].en + ' \u00d7 ' + ASPECTS[t.aspect].en + '</p>';
+  h += '<h2 class="m-title">' + esc(t.name) + '</h2>';
+  h += '<p class="m-en">' + esc(t.en) + '</p>';
+  h += '<div style="margin-top:8px"><span class="tag">时 · ' + TIMES[t.time].n + '</span> <span class="tag y">态 · ' + ASPECTS[t.aspect].n + '</span></div>';
+  h += '<div class="m-sec"><h4>结构</h4><div class="flines">' +
+    '<div class="fline"><b>肯定</b><span>' + esc(t.form) + '</span></div>' +
+    '<div class="fline"><b>否定</b><span>' + esc(t.neg) + '</span></div>' +
+    '<div class="fline"><b>疑问</b><span>' + esc(t.q) + '</span></div></div></div>';
+  h += '<div class="m-sec"><h4>用法</h4><ul class="ulist">' + t.use.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>';
+  h += '<div class="m-sec"><h4>例句</h4>' + t.examples.map(function (e) { return '<div class="ex"><p class="en">' + esc(e.en) + '</p><p class="zh">' + esc(e.zh) + '</p></div>'; }).join('') + '</div>';
+  h += '<div class="m-sec"><h4>常见错例</h4>' + t.errors.map(function (e) {
+    return '<div class="errc"><p class="bad">' + esc(e.bad) + '</p><p class="good">' + esc(e.good) + '</p><p class="why"><b>批改：</b>' + esc(e.why) + '</p></div>';
+  }).join('') + '</div>';
+  h += '<div class="tip"><b>手账口诀</b><p>' + esc(t.tip) + '</p></div>';
+  h += '<div class="m-acts">' + favDoneBtns(key) + '<span class="sp"></span>' +
+    '<button class="btn sm" type="button" data-go="#/tenses/' + prev.id + '" title="' + esc(prev.name) + '">\u2190 上一格</button>' +
+    '<button class="btn sm" type="button" data-go="#/tenses/' + next.id + '" title="' + esc(next.name) + '">下一格 \u2192</button></div>';
+  return h;
+}
+
+/* ---------- view: home ---------- */
+function viewHome() {
+  var nT = TENSES.length, nW = D.words.length, nErr = D.errors.length;
+  var mw = '<div class="miniweave" aria-hidden="true"><span></span>';
+  D.times.forEach(function (tm) { mw += '<span>' + tm.n + '</span>'; });
+  D.aspects.forEach(function (a) {
+    mw += '<span class="rn">' + a.n + '</span>';
+    D.times.forEach(function (tm) {
+      var cls = '';
+      if (a.k === 'pcont') cls = tm.k === 'present' ? 'b' : 'c';
+      else if (tm.k === 'present') cls = 'c';
+      mw += '<i class="' + cls + '"></i>';
+    });
+  });
+  mw += '</div>';
+
+  var stats = [
+    [nT, '时态', '#/tenses'], ['7', '句子成分', '#/parts'], ['5', '基本句型', '#/parts'], ['3', '大从句', '#/clauses'],
+    ['9', '类状语', '#/adv'], ['3', '非谓语形态', '#/nonfinite'], [nW, '大词类', '#/words'], [nErr, '条错例', '#/errors']
+  ].map(function (s) {
+    return '<button type="button" class="stat" data-go="' + s[2] + '"><b>' + s[0] + '</b><span>' + s[1] + '</span></button>';
+  }).join('');
+
+  var layers = [
+    ['01', '词', '词 · 十大词类', '名词、代词、冠词、形容词、副词、介词、连词、动词、数词、感叹词。每个词先归到一类，才知道它怎么变、放哪儿。', '#/words'],
+    ['02', '词形', '词形 · 时态与非谓语', '动词的两套变形：16 时态（时 \u00d7 态）+ 非谓语 3 形（to do / doing / done）；形容词还有比较级。', '#/tenses'],
+    ['03', '句', '句 · 成分与句型', '7 个句子成分 \u2192 5 个基本句型：主谓 / 主谓宾 / 主谓双宾 / 主谓宾宾补 / 主系表。', '#/parts'],
+    ['04', '合', '合 · 从句与状语', '三大从句（名词性 · 定语 · 状语）+ 九类状语（时间 · 地点 · 原因 · 目的 · 结果 · 条件 · 让步 · 方式 · 比较）。', '#/clauses']
+  ].map(function (l) {
+    return '<button type="button" class="layer" data-go="' + l[4] + '"><span class="no">' + l[0] + '<small>' + l[1] + '</small></span>' +
+      '<span><h3>' + l[2] + '</h3><p>' + l[3] + '</p></span><span class="go">去查 \u2192</span></button>';
+  }).join('');
+
+  var mods = [
+    ['16 时态时间轴', nT + ' 格', '4 时 \u00d7 4 态，点一格看结构、例句、错例', '#/tenses'],
+    ['句子成分', '7 个', '主谓宾表定状补 + 5 个基本句型 + 逐词拆句', '#/parts'],
+    ['三大从句', '3 类', '名词性 4 种 / 定语从句 / 状语从句 9 类', '#/clauses'],
+    ['非谓语 3 形', '3 形', 'to do / doing / done 的含义、功能对比', '#/nonfinite'],
+    ['十大词类速查', nW + ' 类', '作用、例词、例句、易混点', '#/words'],
+    ['九类状语', '9 类', '时间到比较，每类一问一例', '#/adv'],
+    ['常见错例 · 错题本', nErr + ' 条', '错句 \u2192 改句 \u2192 红笔批改', '#/errors'],
+    ['知识星图', '7 枝', '点节点，在语法网络里跳转', '#/star'],
+    ['全站搜索', nT + '+' + nW + '+', '时态、词类、例句、错例都能搜', '#/search'],
+    ['收藏进度', '本地存', '学过的、收藏的，存在这台设备', '#/fav']
+  ].map(function (m) {
+    return '<button type="button" class="mod" data-go="' + m[3] + '"><span class="m-top"><b>' + m[0] + '</b><span class="cnt">' + m[1] + '</span></span><p>' + m[2] + '</p></button>';
+  }).join('');
+
+  var steps = [
+    ['先织经纬', '打开 16 时态时间轴，从「现在」这一列点起，每格记住一个结构和一句例句。'],
+    ['认清零件', '十大词类 + 七个句子成分，再套进五个基本句型，然后用逐词拆句练手。'],
+    ['拿错例自查', '错题本的 ' + nErr + ' 条错句，先自己改，再翻红笔批改。']
+  ].map(function (s, i) {
+    return '<div class="step"><b><i>' + (i + 1) + '</i>' + s[0] + '</b><p>' + s[1] + '</p></div>';
+  }).join('');
+
+  return '<div class="page">' +
+    '<section class="hero"><div>' +
+    '<p class="kicker">ENGLISH GRAMMAR · ' + esc(D.meta.sub) + '</p>' +
+    '<h1 class="big"><em>语织</em></h1>' +
+    '<p class="sub">' + esc(D.meta.sub) + ' · ' + esc(D.meta.ver) + '</p>' +
+    '<p class="desc">把英语语法织成一张网：<b>4 个时 \u00d7 4 个态</b>是经线，<b>词类、句子成分、从句、非谓语</b>是纬线。16 格时态、10 类词、9 类状语，点一点就能查。</p>' +
+    '</div><div>' + mw + '<p class="weave-cap">横轴：时（现在 / 过去 / 将来 / 过去将来）<br>纵轴：态（一般 / 进行 / 完成 / 完成进行）</p></div></section>' +
+    '<div class="stats">' + stats + '</div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">一页看懂：英语语法四层</h2><span>总讲一页 · 点任意一层进入模块</span></div><div class="layers">' + layers + '</div></div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">全部模块</h2><span>10 个入口</span></div><div class="mods">' + mods + '</div></div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">怎么用</h2><span>三步上手</span></div><div class="steps">' + steps + '</div></div>' +
+    '</div>';
+}
+
+/* ---------- view: tenses timeline ---------- */
+function viewTenses() {
+  var doneN = TENSES.filter(function (t) { return isDone('t:' + t.id); }).length;
+  var pct = Math.round(doneN / TENSES.length * 100);
+  var h = '<div class="page"><div class="tabhead"><div><p class="eyebrow">UNIT 01 · 16 TENSES</p><h1 class="h1">16 时态时间轴</h1>' +
+    '<p class="lead">横轴是 4 个时（现在 / 过去 / 将来 / 过去将来），纵轴是 4 个态（一般 / 进行 / 完成 / 完成进行），织成 16 格。点任意一格，看结构、用法、例句和常见错例。</p></div>' +
+    '<button type="button" class="btn yel" data-act="randTense">随机翻一格</button></div>';
+  h += '<div class="tl">';
+  h += '<div class="tl-corner">态 ＼ 时</div>';
+  h += '<div class="tl-axis"><span>时 · 横轴</span><i></i></div>';
+  h += '<div></div>';
+  D.times.forEach(function (tm) { h += '<div class="tl-colh"><b>' + tm.n + '</b><span>' + esc(tm.en) + '</span></div>'; });
+  D.aspects.forEach(function (a) {
+    h += '<div class="tl-rowh"><b>' + a.n + '</b><span>' + esc(a.en) + '</span></div>';
+    D.times.forEach(function (tm) {
+      var t = T_MAP[tm.k + '-' + a.k];
+      var key = 't:' + t.id;
+      h += '<button type="button" class="tcell' + (isDone(key) ? ' done' : '') + '" data-tcell="' + t.id + '" data-keycell="' + key + '" aria-label="' + esc(t.name) + '">' +
+        '<span class="tm">' + markHTML(key) + '</span>' +
+        '<span class="tf">' + esc(SHORT[t.id]) + '</span><span class="tn">' + esc(t.name) + '</span></button>';
+    });
+  });
+  h += '</div>';
+  h += '<div class="tl-legend"><span><b>\u2605</b> 收藏</span><span><b>\u2713</b> 学过</span><span>横轴（左 \u2192 右）是「时」，纵轴（上 \u2192 下）是「态」</span></div>';
+  h += '<div class="progline"><div class="bar" id="tlProg"><i style="width:' + pct + '%"></i></div><span id="tlProgN">已学 ' + doneN + ' / ' + TENSES.length + '</span></div>';
+  h += '</div>';
+  return h;
+}
+
+
+/* ---------- shared bits ---------- */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function examplesHTML(exs) {
+  return exs.map(function (e) { return '<div class="ex"><p class="en">' + esc(e.en) + '</p><p class="zh">' + esc(e.zh) + '</p></div>'; }).join('');
+}
+function errcList(errors) {
+  return errors.map(function (e) {
+    return '<div class="errc"><p class="bad">' + esc(e.bad) + '</p><p class="good">' + esc(e.good) + '</p><p class="why"><b>批改：</b>' + esc(e.why) + '</p></div>';
+  }).join('');
+}
+
+/* ---------- view: parts ---------- */
+function viewParts() {
+  var comps = D.components.map(function (c) {
+    return '<div class="part r-' + c.k + '"><div class="p-h"><b>' + c.n + '</b><i>' + esc(c.en) + '</i></div>' +
+      '<span class="p-q">' + esc(c.q) + '</span><p>' + esc(c.desc) + '</p><p class="p-src">常由：' + esc(c.src) + '</p></div>';
+  }).join('');
+  var pats = D.patterns.map(function (p) {
+    return '<div class="pat"><div class="pf">' + esc(p.f) + '<small>' + esc(p.en) + '</small></div><div><p class="pe">' + esc(p.ex) + '</p><p class="pz">' + esc(p.zh) + '</p></div></div>';
+  }).join('');
+  var chips = D.sentences.map(function (s, i) {
+    return '<button type="button" class="chip' + (i === curSent ? ' on' : '') + '" data-act="pickSent" data-i="' + i + '">句 ' + (i + 1) + '</button>';
+  }).join('');
+  var s = D.sentences[curSent] || D.sentences[0];
+  var toks = s.tokens.map(function (tk, i) {
+    return '<button type="button" class="tok r-' + tk.r + (guessMode ? '' : ' open') + '" data-tok="' + i + '"><span class="tw">' + esc(tk.t) + '</span><span class="tl">' + ROLE[tk.r].n + '</span></button>';
+  }).join('');
+  var notes = s.tokens.map(function (tk, i) {
+    return '<li class="' + (guessMode ? '' : 'open') + '" data-notei="' + i + '"><span class="rbadge r-' + tk.r + '">' + ROLE[tk.r].n + '</span><span><b class="mono">' + esc(tk.t) + '</b> \u2014 ' + esc(tk.s) + '</span></li>';
+  }).join('');
+
+  return '<div class="page"><p class="eyebrow">UNIT 02 · SENTENCE PARTS</p><h1 class="h1">句子成分</h1>' +
+    '<p class="lead">句子里的每个词都在「上班」：谁发出动作、谁承受动作、谁修饰谁。先认清 7 个成分，再套进 5 个基本句型，然后用逐词拆句练手。</p>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">七个成分</h2><span>主 · 谓 · 宾 · 表 · 定 · 状 · 补</span></div><div class="parts-grid">' + comps + '</div></div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">五个基本句型</h2><span>再长的句子也是它们搭出来的</span></div><div class="pats">' + pats + '</div>' +
+    '<p class="subnote"><b>补充：</b>There be 句型 —— There is / are + 主语 + 地点，表示「某处有某物」；be 动词后面的名词才是主语。</p></div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">逐词拆句</h2><span>点色块看成分 · 共 ' + D.sentences.length + ' 句</span></div>' +
+    '<div class="chips">' + chips + '</div>' +
+    '<div class="card sent-card' + (guessMode ? ' guess' : '') + '" id="sentCard">' +
+    '<div class="guess-bar"><span class="tag y">逐词拆解</span><button type="button" class="btn sm' + (guessMode ? ' on' : '') + '" data-act="toggleGuess">' + (guessMode ? '显示全部标注' : '先猜再看') + '</button>' +
+    '<span class="small muted">' + (guessMode ? '点每个色块，逐词揭晓成分' : '每个色块是什么成分？') + '</span></div>' +
+    '<p class="small muted" style="margin:0 0 6px">' + esc(s.zh) + '</p>' +
+    '<div class="sent-en">' + toks + '</div>' +
+    '<ul class="token-notes">' + notes + '</ul>' +
+    '</div></div></div>';
+}
+
+/* ---------- view: clauses ---------- */
+function viewClauses(arg) {
+  var cur = C_BY_ID[arg] ? arg : 'noun';
+  var tabs = D.clauseTypes.map(function (c) {
+    return '<button type="button" class="chip' + (c.id === cur ? ' on' : '') + '" data-go="#/clauses/' + c.id + '">' + c.name + '<span class="n">' + c.subs.length + '</span></button>';
+  }).join('');
+  var c = C_BY_ID[cur];
+  var key = 'c:' + c.id;
+  var h = '<div class="page"><p class="eyebrow">UNIT 03 · CLAUSES</p><h1 class="h1">三大从句</h1>' +
+    '<p class="lead">简单句一「接」就变长：名词性从句当名词用，定语从句修饰名词，状语从句说明时间、条件、原因等。</p>' +
+    '<div class="chips">' + tabs + '</div>';
+  h += '<div class="tabhead"><div><span class="tag y">' + esc(c.tag) + '</span> <span class="small muted mono" style="font-family:var(--mono)">' + esc(c.en) + '</span></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + favDoneBtns(key) + '</div></div>';
+  h += '<p class="lead" style="margin:8px 0 4px;font-size:14.5px">' + esc(c.intro) + '</p>';
+  if (c.relRows) {
+    h += '<div class="relcard" style="margin-top:10px"><div class="relrow head"><span>关系词</span><span>指代</span><span>在从句中</span><span>例句</span></div>' +
+      c.relRows.map(function (r) {
+        return '<div class="relrow"><span class="rh">' + esc(r.h) + '</span><span class="rc">' + esc(r.c) + '</span><span class="rf">' + esc(r.f) + '</span><span class="re">' + esc(r.e) + '</span></div>';
+      }).join('') + '</div>';
+  }
+  c.subs.forEach(function (sub) {
+    h += '<div class="subcard"><h3>' + esc(sub.name) + '<i>' + esc(sub.en) + '</i></h3>';
+    if (sub.conjs && sub.conjs.length) h += '<div class="conjs">' + sub.conjs.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+    h += examplesHTML(sub.examples);
+    if (sub.note) h += '<p class="subnote">' + sub.note + '</p>';
+    h += '</div>';
+  });
+  (c.notes || []).forEach(function (n) { h += '<p class="subnote">' + esc(n) + '</p>'; });
+  h += '<div class="sect"><div class="sect-h"><h2 class="h2">易错 ' + c.errors.length + ' 条</h2><span>' + esc(c.name) + ' · 红笔批改</span></div>' + errcList(c.errors) + '</div>';
+  return h + '</div>';
+}
+
+/* ---------- view: nonfinite ---------- */
+function viewNonfinite() {
+  var cards = D.nonfinite.map(function (n) {
+    var key = 'n:' + n.id;
+    return '<div class="nf" id="nf-' + n.id + '">' +
+      '<div class="nf-form">' + esc(n.form) + '</div>' +
+      '<div class="nf-cn">' + esc(n.cn) + ' · ' + esc(n.en) + '</div>' +
+      '<div class="nf-tags">' + n.meaning.map(function (m) { return '<span class="tag y">' + esc(m) + '</span>'; }).join('') +
+      '<span class="tag">' + (n.id === 'done' ? '被动' : '主动') + '</span></div>' +
+      '<div class="conjs">' + n.fns.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>' +
+      '<ul class="nf-list">' + n.examples.map(function (e) {
+        return '<li><span class="en">' + esc(e.en) + '</span><span class="fn">' + esc(e.fn) + '</span>' + esc(e.zh) + '</li>';
+      }).join('') + '</ul>' +
+      '<div class="nf-bottom"><b>固定搭配</b><br>' + esc(n.colloc) + '<br><b>要点</b>　' + esc(n.note) + '</div>' +
+      '<div class="nf-acts">' + favDoneBtns(key) + '</div></div>';
+  }).join('');
+  var cmp = '<div class="cmp"><div class="cmp-row head"><span>形式</span><span>语态</span><span>时间含义</span><span>典型功能</span><span>例句</span></div>' +
+    D.nfCompare.map(function (r) {
+      return '<div class="cmp-row"><span class="cf">' + esc(r.f) + '</span><span class="cv">' + esc(r.voice) + '</span><span class="ct">' + esc(r.time) + '</span><span class="cfn">' + esc(r.fn) + '</span><span class="ce">' + esc(r.ex) + '</span></div>';
+    }).join('') + '</div>';
+  var same = '';
+  if (D.nfSame) {
+    same = '<div class="sect"><div class="sect-h"><h2 class="h2">同一句，三形并排</h2><span>空里填不同形式，时间和语态就不同</span></div>' +
+      '<div class="card same-card"><p class="same-q"><span class="tag y">同一句</span>' + esc(D.nfSame.q) + '</p>' +
+      '<div class="same-grid">' + D.nfSame.rows.map(function (r) {
+        var en = esc(r.en).replace(esc(r.fill), '<mark>' + esc(r.fill) + '</mark>');
+        return '<div class="same-col"><div class="sc-h"><b>' + esc(r.form) + '</b><span>' + esc(r.sub) + '</span></div>' +
+          '<p class="en">' + en + '</p><p class="zh">' + esc(r.zh) + '</p></div>';
+      }).join('') + '</div></div></div>';
+  }
+  return '<div class="page"><p class="eyebrow">UNIT 04 · NON-FINITE VERBS</p><h1 class="h1">非谓语 3 形</h1>' +
+    '<p class="lead">一个简单句里只能有一个谓语动词；再出现的动词就要「降级」成非谓语：to do、doing、done。三形的区别就两件事 —— 主动还是被动，动作发生在什么时候。</p>' +
+    '<div class="nf-grid">' + cards + '</div>' +
+    same +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">三形对比</h2><span>一眼分清 to do / doing / done</span></div>' + cmp + '</div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">易错 ' + D.nfErrors.length + ' 条</h2><span>非谓语 · 红笔批改</span></div>' + errcList(D.nfErrors) + '</div>' +
+    '</div>';
+}
+
+/* ---------- view: words ---------- */
+function viewWords() {
+  var cards = D.words.map(function (w, i) {
+    var key = 'w:' + w.id;
+    return '<div class="word" id="w-' + w.id + '"><span class="w-no">' + pad2(i + 1) + '</span>' +
+      '<h3>' + w.n + '<i>' + esc(w.en) + '</i></h3>' +
+      '<p class="w-duty">' + esc(w.duty) + '</p>' +
+      '<div class="w-ex">' + w.ex.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<p class="w-sent">' + esc(w.sent.en) + '</p><p class="w-zh">' + esc(w.sent.zh) + '</p>' +
+      '<p class="w-point"><b>要点</b>　' + esc(w.point) + '</p>' +
+      '<div class="w-acts">' + favDoneBtns(key) + '</div></div>';
+  }).join('');
+  return '<div class="page"><p class="eyebrow">UNIT 05 · WORD CLASSES</p><h1 class="h1">十大词类速查</h1>' +
+    '<p class="lead">十大词类就是十个抽屉。每个英语单词都能放进其中一个：先认抽屉，再谈用法和变形。</p>' +
+    '<div class="words-grid">' + cards + '</div></div>';
+}
+
+/* ---------- view: adverbials ---------- */
+function viewAdv() {
+  var cards = D.adverbials.map(function (a, i) {
+    var key = 'a:' + a.id;
+    return '<div class="adv" id="a-' + a.id + '"><div class="a-h"><span class="a-no">' + pad2(i + 1) + '</span><h3>' + a.n + '状语</h3><span class="a-q">' + esc(a.q) + '</span><span class="small muted" style="font-family:var(--mono)">' + esc(a.en) + '</span></div>' +
+      examplesHTML(a.examples) +
+      '<div class="a-words">' + a.words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>' +
+      '<p class="a-tip">' + esc(a.pos) + '</p>' +
+      '<div class="adv-acts">' + favDoneBtns(key) + '</div></div>';
+  }).join('');
+  var pos = D.advPos.map(function (p) {
+    return '<div class="pat"><div class="pf">' + esc(p.t) + '</div><div><p class="pe">' + esc(p.ex) + '</p><p class="pz">' + esc(p.d) + '</p></div></div>';
+  }).join('');
+  return '<div class="page"><p class="eyebrow">UNIT 06 · ADVERBIALS</p><h1 class="h1">九类状语</h1>' +
+    '<p class="lead">状语回答「什么时候、在哪里、为什么、怎样」这类问题。九类各记一问一例，再把它扩成一整句话，就是九类状语从句。</p>' +
+    '<div class="adv-grid">' + cards + '</div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">状语放哪儿</h2><span>按位置记，造句不别扭</span></div><div class="pats">' + pos + '</div>' +
+    '<p class="subnote"><b>延伸：</b>这 9 类状语扩成一整句话，就是「状语从句」。<button type="button" class="btn sm" data-go="#/clauses/adv" style="margin-left:6px">去看状语从句 →</button></p></div>' +
+    '</div>';
+}
+
+/* ---------- view: errors ---------- */
+function viewErrors() {
+  var tags = [];
+  D.errors.forEach(function (e) { if (tags.indexOf(e.tag) < 0) tags.push(e.tag); });
+  var chips = '<button type="button" class="chip' + (errTag === 'all' ? ' on' : '') + '" data-act="errTag" data-tag="all">全部<span class="n">' + D.errors.length + '</span></button>' +
+    tags.map(function (t) {
+      var n = D.errors.filter(function (e) { return e.tag === t; }).length;
+      return '<button type="button" class="chip' + (errTag === t ? ' on' : '') + '" data-act="errTag" data-tag="' + esc(t) + '">' + esc(t) + '<span class="n">' + n + '</span></button>';
+    }).join('');
+  var list = D.errors.filter(function (e) { return errTag === 'all' || e.tag === errTag; });
+  var cards = list.map(function (e) {
+    return '<div class="errcard" id="e-' + e.id + '"><div class="e-h"><span class="e-no">错题 ' + pad2(e.id) + '</span><span class="tag r">' + esc(e.tag) + '</span></div>' +
+      '<p class="bad">' + esc(e.bad) + '</p><p class="good">' + esc(e.good) + '</p><p class="why"><b>批改：</b>' + esc(e.why) + '</p></div>';
+  }).join('');
+  return '<div class="page"><p class="eyebrow">UNIT 07 · MISTAKE BOOK</p><h1 class="h1">常见错例 · 错题本</h1>' +
+    '<p class="lead">' + D.errors.length + ' 条高频错句。先自己改一遍，再看红笔批改：错在哪、为什么、正确句子长什么样。</p>' +
+    '<div class="chips">' + chips + '</div>' +
+    '<div class="err-grid">' + cards + '</div></div>';
+}
+
+/* ---------- view: star map ---------- */
+function starBranches() {
+  return [
+    { id: 'tenses', label: '16 时态', route: '#/tenses', color: '#1F3A5F', leaves: TENSES.map(function (t) { return { label: t.name, route: '#/tenses/' + t.id }; }) },
+    { id: 'parts', label: '7 成分 · 5 句型', route: '#/parts', color: '#B8322E', leaves: D.components.map(function (c) { return { label: c.n, route: '#/parts' }; }).concat(D.patterns.map(function (p, i) { return { label: '句型 ' + (i + 1), route: '#/parts' }; })) },
+    { id: 'clauses', label: '3 从句', route: '#/clauses', color: '#5B3E86', leaves: D.clauseTypes.map(function (c) { return { label: c.name, route: '#/clauses/' + c.id }; }) },
+    { id: 'nonfinite', label: '3 非谓语', route: '#/nonfinite', color: '#155E6E', leaves: D.nonfinite.map(function (n) { return { label: n.form, route: '#/nonfinite/' + n.id }; }) },
+    { id: 'words', label: '10 词类', route: '#/words', color: '#7A5E00', leaves: D.words.map(function (w) { return { label: w.n, route: '#/words/' + w.id }; }) },
+    { id: 'adv', label: '9 状语', route: '#/adv', color: '#22684C', leaves: D.adverbials.map(function (a) { return { label: a.n + '状语', route: '#/adv/' + a.id }; }) },
+    { id: 'errors', label: '16 错例', route: '#/errors', color: '#9A4B12', leaves: D.errors.map(function (e) { return { label: '错题 ' + e.id, route: '#/errors/' + e.id }; }) }
+  ];
+}
+function starOverviewSVG(br) {
+  var CX = 450, CY = 330, edges = '', nodes = '';
+  var n = br.length;
+  br.forEach(function (b, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    var x = CX + 268 * Math.cos(a), y = CY + 188 * Math.sin(a);
+    var xs = x.toFixed(1), ys = y.toFixed(1);
+    edges += '<line class="sedge" x1="' + CX + '" y1="' + CY + '" x2="' + xs + '" y2="' + ys + '"/>';
+    var lines = b.label.split(' \u00b7 ');
+    var t = '';
+    if (lines.length > 1) {
+      t += '<text x="' + xs + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle" class="slabel" font-size="15" font-weight="800" fill="#fff">' + esc(lines[0]) + '</text>';
+      t += '<text x="' + xs + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" class="slabel" font-size="11" font-weight="600" fill="#fff" opacity=".85">' + esc(lines[1]) + '</text>';
+    } else {
+      t += '<text x="' + xs + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" class="slabel" font-size="15" font-weight="800" fill="#fff">' + esc(b.label) + '</text>';
+    }
+    nodes += '<g class="snode" data-star="' + b.id + '" role="button" tabindex="0" aria-label="' + esc(b.label) + '"><circle cx="' + xs + '" cy="' + ys + '" r="46" fill="' + b.color + '"/>' + t + '</g>';
+  });
+  var center = '<g class="snode" data-go="#/" role="button" tabindex="0" aria-label="回到总览"><circle cx="' + CX + '" cy="' + CY + '" r="58" fill="#1F3A5F" stroke="#FFD84D" stroke-width="5"/>' +
+    '<text x="' + CX + '" y="' + (CY + 3) + '" text-anchor="middle" font-size="27" font-weight="900" fill="#fff" letter-spacing="4">语织</text>' +
+    '<text x="' + CX + '" y="' + (CY + 25) + '" text-anchor="middle" font-size="10.5" fill="#FFD84D" font-family="ui-monospace,Menlo,Consolas,monospace">GRAMMAR</text></g>';
+  return '<svg class="star" viewBox="0 0 900 660" role="img" aria-label="语织语法知识星图">' + edges + center + nodes + '</svg>';
+}
+function starFocusSVG(b) {
+  var CX = 450, CY = 335, RX = 300, RY = 215;
+  var leaves = b.leaves, n = leaves.length;
+  var edges = '', nodes = '';
+  leaves.forEach(function (l, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    var cs = Math.cos(a), sn = Math.sin(a);
+    var x = CX + RX * cs, y = CY + RY * sn;
+    var xs = x.toFixed(1), ys = y.toFixed(1);
+    edges += '<line class="sedge on" x1="' + CX + '" y1="' + CY + '" x2="' + xs + '" y2="' + ys + '"/>';
+    var anchor, tx, ty;
+    if (cs > 0.25) { anchor = 'start'; tx = x + 12; ty = y + 4; }
+    else if (cs < -0.25) { anchor = 'end'; tx = x - 12; ty = y + 4; }
+    else { anchor = 'middle'; tx = x; ty = sn < 0 ? y - 12 : y + 20; }
+    nodes += '<g class="snode" data-go="' + l.route + '" role="button" tabindex="0" aria-label="' + esc(l.label) + '">' +
+      '<circle cx="' + xs + '" cy="' + ys + '" r="7" fill="' + b.color + '" stroke="#fff" stroke-width="2"/>' +
+      '<text class="slabel" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="#1B2430">' + esc(l.label) + '</text></g>';
+  });
+  var short = b.label.split(' \u00b7 ')[0];
+  var center = '<g class="snode" data-act="starBack" role="button" tabindex="0" aria-label="回到星图总览"><circle cx="' + CX + '" cy="' + CY + '" r="62" fill="' + b.color + '" stroke="#FFD84D" stroke-width="5"/>' +
+    '<text x="' + CX + '" y="' + (CY + 3) + '" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">' + esc(short) + '</text>' +
+    '<text x="' + CX + '" y="' + (CY + 23) + '" text-anchor="middle" font-size="11" fill="#FFD84D">\u2190 返回总览</text></g>';
+  return '<svg class="star" viewBox="0 0 900 680" role="img" aria-label="' + esc(b.label) + ' 星图">' + edges + center + nodes + '</svg>';
+}
+function viewStar() {
+  var narrow = window.innerWidth < 700;
+  starNarrow = narrow;
+  var br = starBranches();
+  var h = '<div class="page"><p class="eyebrow">KNOWLEDGE MAP</p><h1 class="h1">知识星图</h1>' +
+    '<p class="lead">语法不是零散的规则：中心是「语织」，七个枝干是七个模块。点一个枝干展开它的叶子，点叶子直接跳到对应条目。</p>';
+  if (narrow) {
+    h += '<div class="stree"><div class="center">语织 · 语法星图</div>' + br.map(function (b) {
+      return '<div class="sbranch"><div class="s-h"><b>' + esc(b.label) + '</b><button type="button" data-go="' + b.route + '">进入 \u2192</button></div><div class="leafs">' +
+        b.leaves.map(function (l) { return '<button type="button" class="leafchip" data-go="' + l.route + '">' + esc(l.label) + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '</div><p class="star-hint">点任意叶子直接进入；也可以点右上角「进入」看整个模块。</p>';
+  } else if (starFocus) {
+    var b = br.filter(function (x) { return x.id === starFocus; })[0] || br[0];
+    h += '<div class="tabhead"><div><span class="tag" style="background:' + b.color + ';color:#fff">' + esc(b.label) + '</span> <span class="small muted">点叶子进入条目，点中心回到总览</span></div>' +
+      '<button type="button" class="btn sm" data-act="starBack">\u2190 回到星图总览</button></div>' +
+      '<div class="star-wrap">' + starFocusSVG(b) + '</div>';
+  } else {
+    h += '<div class="star-wrap">' + starOverviewSVG(br) + '</div><p class="star-hint">点任一枝干展开它的叶子；中心节点回到总览。</p>';
+  }
+  return h + '</div>';
+}
+
+/* ---------- view: favorites & progress ---------- */
+function viewFav() {
+  var total = ITEMS.length;
+  var doneN = ITEMS.filter(function (i) { return isDone(i.key); }).length;
+  var pct = total ? Math.round(doneN / total * 100) : 0;
+  var rows = GROUPS.map(function (g) {
+    var all = ITEMS.filter(function (i) { return i.type === g.type; });
+    var ds = all.filter(function (i) { return isDone(i.key); }).length;
+    var p = all.length ? Math.round(ds / all.length * 100) : 0;
+    return '<div class="pg-row"><b>' + g.label + '</b><div class="bar"><i style="width:' + p + '%"></i></div><span>' + ds + ' / ' + all.length + '</span></div>';
+  }).join('');
+  var favItems = ITEMS.filter(function (i) { return isFav(i.key); });
+  var favList = favItems.length ? favItems.map(function (i) {
+    return '<div class="fvrow"><span class="fk">' + i.label + '</span><button type="button" class="ft" data-go="' + i.route + '">' + esc(i.title) + '</button><span class="fs">' + esc(i.sub) + '</span><button type="button" class="btn sm on" data-favbtn="' + i.key + '">\u2605 已收藏</button></div>';
+  }).join('') : '<div class="empty">还没有收藏。在时态、词类、从句、非谓语、状语的条目里点「\u2606 收藏」，就会出现在这里。</div>';
+  var doneItems = ITEMS.filter(function (i) { return isDone(i.key); });
+  var doneHtml = doneItems.length ? doneItems.map(function (i) {
+    return '<div class="fvrow"><span class="fk">' + i.label + '</span><button type="button" class="ft" data-go="' + i.route + '">' + esc(i.title) + '</button><span class="fs">' + esc(i.sub) + '</span><button type="button" class="btn sm on" data-donebtn="' + i.key + '">\u2713 已学过</button></div>';
+  }).join('') : '<div class="empty">还没有标记学过。打开任意条目，点「\u2713 标记学过」。</div>';
+  return '<div class="page"><p class="eyebrow">MY NOTEBOOK</p><h1 class="h1">收藏进度</h1>' +
+    '<p class="lead">学过的、收藏的都只存在这台设备的浏览器里（localStorage），不上传、不联网。</p>' +
+    '<div class="card prog-card"><div class="ring" style="--p:' + pct + '"><div><b>' + pct + '%</b><span>已学进度</span></div></div>' +
+    '<div><div class="pg-rows">' + rows + '</div>' +
+    '<p class="small muted" style="margin:10px 0 0">共 ' + total + ' 条可学条目：时态 ' + TENSES.length + ' · 词类 ' + D.words.length + ' · 从句 ' + D.clauseTypes.length + ' · 非谓语 ' + D.nonfinite.length + ' · 状语 ' + D.adverbials.length + '　｜　已学 ' + doneN + ' 条 · 收藏 ' + favItems.length + ' 条</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn yel sm" data-act="randItem">随机翻一条没学过的</button><button type="button" class="btn sm" data-act="resetAll">清空进度与收藏</button></div></div></div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">收藏</h2><span>' + favItems.length + ' 条</span></div><div class="card soft">' + favList + '</div></div>' +
+    '<div class="sect"><div class="sect-h"><h2 class="h2">已学</h2><span>' + doneItems.length + ' 条</span></div><div class="card soft">' + doneHtml + '</div></div>' +
+    '</div>';
+}
+
+/* ---------- view: search ---------- */
+var INDEX = [];
+function addIdx(label, title, sub, route, hay, snip) { INDEX.push({ label: label, title: title, sub: sub, route: route, hay: hay.toLowerCase(), snip: snip }); }
+function buildIndex() {
+  TENSES.forEach(function (t) {
+    var hay = [t.name, t.en, t.form, t.neg, t.q, t.use.join(' ')].concat(t.examples.map(function (e) { return e.en + ' ' + e.zh; }))
+      .concat(t.errors.map(function (e) { return e.bad + ' ' + e.good + ' ' + e.why; })).concat([t.tip]).join(' ');
+    var snip = t.form + ' \uff5c ' + t.examples.map(function (e) { return e.en + ' ' + e.zh; }).join(' \uff5c ') + ' \uff5c ' + t.errors[0].bad + ' \u2192 ' + t.errors[0].good + ' \uff5c ' + t.tip;
+    addIdx('时态', t.name, t.en, '#/tenses/' + t.id, hay, snip);
+  });
+  D.words.forEach(function (w) {
+    var hay = [w.n, w.en, w.duty, w.ex.join(' '), w.sent.en, w.sent.zh, w.point].join(' ');
+    addIdx('词类', w.n, w.en, '#/words/' + w.id, hay, w.sent.en + ' ' + w.sent.zh + ' \uff5c ' + w.point);
+  });
+  D.clauseTypes.forEach(function (c) {
+    c.subs.forEach(function (sub) {
+      var hay = [c.name, c.en, sub.name, sub.en, sub.conjs.join(' ')].concat(sub.examples.map(function (e) { return e.en + ' ' + e.zh; }))
+        .concat([stripTags(sub.note || ''), (c.notes || []).join(' ')]).join(' ');
+      var snip = sub.conjs.join(' / ') + ' \uff5c ' + sub.examples.map(function (e) { return e.en + ' ' + e.zh; }).join(' \uff5c ');
+      addIdx('从句', c.name + ' \u00b7 ' + sub.name, sub.en, '#/clauses/' + c.id, hay, snip);
+    });
+    (c.relRows || []).forEach(function (r) {
+      var hay = [c.name, r.h, r.c, r.f, r.e].join(' ');
+      addIdx('从句', c.name + ' \u00b7 关系词 ' + r.h, r.c + ' \u00b7 ' + r.f, '#/clauses/' + c.id, hay, r.e + ' \uff5c ' + r.h + ' 指' + r.c + '，在从句中作' + r.f);
+    });
+    c.errors.forEach(function (er) {
+      var hay = [c.name, er.bad, er.good, er.why].join(' ');
+      addIdx('从句', c.name + ' \u00b7 错例', er.why, '#/clauses/' + c.id, hay, er.bad + ' \u2192 ' + er.good + ' \uff5c ' + er.why);
+    });
+  });
+  D.nonfinite.forEach(function (n) {
+    var hay = [n.form, n.cn, n.en, n.meaning.join(' '), n.fns.join(' '), n.colloc, n.note]
+      .concat(n.examples.map(function (e) { return e.fn + ' ' + e.en + ' ' + e.zh; })).join(' ');
+    addIdx('非谓语', '非谓语 \u00b7 ' + n.form, n.cn, '#/nonfinite/' + n.id, hay, n.examples[0].en + ' ' + n.examples[0].zh + ' \uff5c ' + n.colloc);
+  });
+  D.adverbials.forEach(function (a) {
+    var hay = [a.n + '状语', a.en, a.q, a.words.join(' '), a.pos].concat(a.examples.map(function (e) { return e.en + ' ' + e.zh; })).join(' ');
+    addIdx('状语', a.n + '状语', a.q, '#/adv/' + a.id, hay, a.examples[0].en + ' ' + a.examples[0].zh + ' \uff5c ' + a.words.join(', '));
+  });
+  D.errors.forEach(function (er) {
+    addIdx('错例', '错题 ' + pad2(er.id) + ' \u00b7 ' + er.tag, er.bad, '#/errors/' + er.id, [er.tag, er.bad, er.good, er.why].join(' '), er.bad + ' \u2192 ' + er.good + ' \uff5c ' + er.why);
+  });
+}
+function snippet(s, terms) {
+  var low = s.toLowerCase(), pos = -1;
+  terms.forEach(function (t) { var i = low.indexOf(t); if (i >= 0 && (pos < 0 || i < pos)) pos = i; });
+  if (pos < 0) pos = 0;
+  var start = Math.max(0, pos - 28), end = Math.min(s.length, pos + 68);
+  var out = (start > 0 ? '\u2026' : '') + s.slice(start, end) + (end < s.length ? '\u2026' : '');
+  return hl(out, terms);
+}
+function viewSearch() {
+  return '<div class="page"><p class="eyebrow">SEARCH</p><h1 class="h1">搜索</h1>' +
+    '<p class="lead">时态、词类、从句、非谓语、状语、错例，一个框全搜。中文英文都行。</p>' +
+    '<div class="sbox">' + SICON + '<input id="sInput" type="search" placeholder="搜时态、词类、例句、错例：现在完成 / so that / 定语从句" autocomplete="off" aria-label="搜索关键词">' +
+    '<button type="button" class="clr" data-act="clearSearch" aria-label="清空">\u2715</button></div>' +
+    '<div class="rhint">' + ['现在完成', 'be going to', '定语从句', 'so that', '动名词', 'much', '主谓一致'].map(function (q) { return '<button type="button" data-act="hint">' + esc(q) + '</button>'; }).join('') + '</div>' +
+    '<div class="sres" id="sres"></div></div>';
+}
+function doSearch() {
+  var inp = $('#sInput'), box = $('#sres');
+  if (!inp || !box) return;
+  var q = inp.value.trim();
+  searchQ = inp.value;
+  if (!q) {
+    searchTerms = [];
+    box.innerHTML = '<div class="empty">输入关键词开始搜。中文、英文都行，比如「现在完成」「so that」「much」。</div>';
+    return;
+  }
+  var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  searchTerms = terms;
+  var phrase = q.toLowerCase();
+  var hits = INDEX.filter(function (item) {
+    return terms.every(function (t) { return item.hay.indexOf(t) >= 0; });
+  }).map(function (item) {
+    var sc = 0;
+    if (item.hay.indexOf(phrase) >= 0) sc += 100;
+    if (item.title.toLowerCase().indexOf(phrase) >= 0) sc += 50;
+    if (item.sub && String(item.sub).toLowerCase().indexOf(phrase) >= 0) sc += 30;
+    return { item: item, sc: sc };
+  }).sort(function (a, b) { return b.sc - a.sc; }).map(function (x) { return x.item; });
+  if (!hits.length) {
+    box.innerHTML = '<div class="empty">没有找到「' + esc(q) + '」相关内容，换个关键词试试。</div>';
+    return;
+  }
+  var order = ['时态', '词类', '从句', '非谓语', '状语', '错例'];
+  var html = '<p class="small muted">找到 ' + hits.length + ' 条结果</p>';
+  order.forEach(function (lab) {
+    var g = hits.filter(function (h) { return h.label === lab; });
+    if (!g.length) return;
+    html += '<div class="rgroup"><h3>' + lab + ' \u00b7 ' + g.length + '</h3>';
+    g.slice(0, 12).forEach(function (it) {
+      html += '<button type="button" class="ritem" data-go="' + it.route + '"><b>' + hl(it.title, terms) + (it.sub ? '<i>' + hl(it.sub, terms) + '</i>' : '') + '</b><span>' + snippet(it.snip, terms) + '</span></button>';
+    });
+    if (g.length > 12) html += '<p class="small muted">还有 ' + (g.length - 12) + ' 条，输入更具体的关键词缩小范围。</p>';
+    html += '</div>';
+  });
+  box.innerHTML = html;
+}
+
+/* ---------- actions ---------- */
+function handleAct(act, el) {
+  if (act === 'closeModal') { go('#/tenses'); }
+  else if (act === 'randTense') { scrollMem = 0; go('#/tenses/' + TENSES[Math.floor(Math.random() * TENSES.length)].id); }
+  else if (act === 'pickSent') { curSent = parseInt(el.getAttribute('data-i'), 10) || 0; repaint(); }
+  else if (act === 'toggleGuess') { guessMode = !guessMode; repaint(); }
+  else if (act === 'starBack') { starFocus = null; repaint(); }
+  else if (act === 'errTag') { errTag = el.getAttribute('data-tag') || 'all'; repaint(); }
+  else if (act === 'randItem') {
+    var pool = ITEMS.filter(function (i) { return !isDone(i.key); });
+    if (!pool.length) pool = ITEMS;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    go(pick.route);
+  }
+  else if (act === 'resetAll') {
+    if (window.confirm('\u786e\u5b9a\u6e05\u7a7a\u8fd9\u53f0\u8bbe\u5907\u4e0a\u7684\u6536\u85cf\u548c\u5b66\u4e60\u8fdb\u5ea6\u5417\uff1f')) {
+      favs.length = 0; doneList.length = 0; store.set('fav', favs); store.set('done', doneList);
+      toast('\u5df2\u6e05\u7a7a'); paint('fav', '');
+    }
+  }
+  else if (act === 'hint') {
+    var inp = $('#sInput');
+    if (inp) { inp.value = el.textContent; doSearch(); }
+  }
+  else if (act === 'clearSearch') {
+    var inp2 = $('#sInput');
+    if (inp2) { inp2.value = ''; doSearch(); inp2.focus(); }
+  }
+}
+
+/* ---------- events & init ---------- */
+document.addEventListener('click', function (e) {
+  var el;
+  if ((el = e.target.closest('[data-nav]'))) { scrollMem = 0; go('#/' + el.getAttribute('data-nav')); return; }
+  if (e.target.closest('#btnSearch')) { scrollMem = 0; go('#/search'); return; }
+  if ((el = e.target.closest('[data-tcell]'))) { scrollMem = window.pageYOffset || 0; go('#/tenses/' + el.getAttribute('data-tcell')); return; }
+  if ((el = e.target.closest('[data-star]'))) { starFocus = el.getAttribute('data-star'); repaint(); return; }
+  if ((el = e.target.closest('[data-tok]'))) {
+    if (guessMode) {
+      var i = el.getAttribute('data-tok');
+      el.classList.toggle('open');
+      var li = document.querySelector('[data-notei="' + i + '"]');
+      if (li) li.classList.toggle('open', el.classList.contains('open'));
+    }
+    return;
+  }
+  if ((el = e.target.closest('[data-favbtn]'))) { toggleFav(el.getAttribute('data-favbtn')); return; }
+  if ((el = e.target.closest('[data-donebtn]'))) { toggleDone(el.getAttribute('data-donebtn')); return; }
+  if ((el = e.target.closest('[data-act]'))) { handleAct(el.getAttribute('data-act'), el); return; }
+  if ((el = e.target.closest('[data-go]'))) {
+    var t = el.getAttribute('data-go');
+    if (t.indexOf('#/tenses/') !== 0) scrollMem = 0;
+    go(t);
+    return;
+  }
+  if (e.target.closest('#mask') && !e.target.closest('#sheet')) { go('#/tenses'); return; }
+});
+document.addEventListener('input', function (e) {
+  if (e.target && e.target.id === 'sInput') doSearch();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' || e.keyCode === 27) { if (!$('#mask').hidden) go('#/tenses'); return; }
+  if ((e.key === 'Enter' || e.key === ' ' || e.keyCode === 13) && e.target && e.target.closest) {
+    var g = e.target.closest('g[role="button"]');
+    if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  }
+});
+var rzT = null;
+window.addEventListener('resize', function () {
+  clearTimeout(rzT);
+  rzT = setTimeout(function () {
+    if (currentView === 'star') {
+      var n = window.innerWidth < 700;
+      if (n !== starNarrow) { starFocus = null; paint('star', ''); }
+    }
+  }, 160);
+});
+window.addEventListener('hashchange', route);
+
+buildIndex();
+buildHeader();
+if (!location.hash) { try { history.replaceState(null, '', '#/'); } catch (e) { } }
+route();
+})();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(function () {}); }
+</script>
+</body>
+</html>
