@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F3A5F">
+<meta name="description" content="可视化图书馆 —— 6 套可视化学习系统，一个入口。">
+<title>可视化图书馆</title>
+<style>
+:root{
+  --paper:#FBFAF6; --paper2:#F4F1E6; --card:#FFFFFF;
+  --ink:#1B2430; --ink2:#44505E; --ink3:#7C8794;
+  --pri:#1F3A5F; --pri2:#142843; --pri-soft:#E2EAF4;
+  --red:#C8392E; --red-soft:#F8E3DF;
+  --gold:#FFD84D;
+  --line:#DADFE3; --line2:#B6C0CB;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(31,58,95,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(31,58,95,.055) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;cursor:pointer}
+input{font-family:inherit;color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--pri);outline-offset:2px}
+
+/* ---------- 预览 顶条 ---------- */
+.preview{
+  background:#FFE9A3;color:#5A4600;text-align:center;
+  font-size:12px;letter-spacing:.5px;padding:5px 10px;line-height:1.5;
+  border-bottom:1px solid #E7D07A;
+}
+
+/* ---------- 顶栏 ---------- */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:var(--pri);color:#fff;
+  border-bottom:1.5px solid var(--pri2);
+}
+.top-in{
+  max-width:760px;margin:0 auto;padding:0 16px;
+  height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:1.5px}
+.brand svg{width:22px;height:22px;flex:0 0 auto}
+.top-r{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.pill{
+  border:1px solid rgba(255,255,255,.5);border-radius:999px;
+  padding:1px 10px;letter-spacing:.5px;opacity:.92;white-space:nowrap;
+}
+.pill.on{background:#2F7A5B;border-color:#2F7A5B;opacity:1}
+.lockbtn{
+  background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;
+  border-radius:999px;padding:1px 10px;font-size:12.5px;letter-spacing:.5px;
+}
+.lockbtn:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 8px}
+.screen{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- 口令页 ---------- */
+.gate{padding:34px 0 10px;text-align:center}
+.lockcircle{
+  width:96px;height:96px;border-radius:50%;margin:0 auto 18px;
+  background:var(--pri-soft);display:grid;place-items:center;
+}
+.lockcircle svg{width:42px;height:42px}
+.gate h1{font-size:40px;line-height:1.25;letter-spacing:3px;margin:0 0 2px;font-weight:800}
+.gate .sub{font-size:18px;letter-spacing:2px;color:var(--ink2);margin:0 0 18px;font-weight:600}
+.gate .hint{font-size:14.5px;color:var(--ink2);max-width:330px;margin:0 auto 14px;line-height:1.65}
+#gateForm{max-width:430px;margin:0 auto}
+#pw{
+  display:block;width:100%;height:54px;padding:0 14px;
+  font-size:17px;letter-spacing:1px;
+  border:1.5px solid var(--pri);border-radius:10px;background:#fff;
+  outline:none;
+}
+#pw::placeholder{color:var(--ink3);letter-spacing:.5px}
+#pw:focus{box-shadow:0 0 0 3px rgba(31,58,95,.15)}
+.err{
+  color:var(--red);font-size:14.5px;text-align:left;margin:8px 4px 0;font-weight:600;
+}
+.btn-primary{
+  display:block;width:100%;height:54px;margin-top:16px;
+  background:var(--pri);color:#fff;border:0;border-radius:10px;
+  font-size:19px;font-weight:700;letter-spacing:5px;
+  box-shadow:2px 2px 0 rgba(31,58,95,.25);
+}
+.btn-primary:hover{background:var(--pri2)}
+.btn-primary:active{transform:translateY(1px);box-shadow:none}
+.demo{font-size:12.5px;color:var(--ink3);margin:16px 0 0}
+.demo code{font-family:var(--mono);background:var(--paper2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink2)}
+
+/* ---------- 首页（解锁） ---------- */
+.hello{
+  margin:22px 0 0;font-size:14.5px;color:var(--ink2);
+  background:var(--pri-soft);border-radius:10px;padding:9px 13px;line-height:1.6;
+}
+.hello b{color:var(--pri)}
+.home-h1{font-size:23px;letter-spacing:1px;margin:18px 0 0;line-height:1.4;font-weight:800}
+.cat-h{
+  display:flex;align-items:center;gap:9px;
+  font-size:18px;font-weight:800;letter-spacing:1px;margin:22px 0 10px;
+}
+.cat-h::before{content:"";display:block;width:4px;height:19px;border-radius:2px;background:var(--red);flex:0 0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .cat-h{margin-top:22px}
+.duo .grid{grid-template-columns:1fr}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 14px 13px;display:flex;flex-direction:column;min-height:160px;
+  box-shadow:2px 2px 0 rgba(31,58,95,.09);
+}
+.card h3{font-size:20px;line-height:1.35;margin:0 0 2px;letter-spacing:.5px}
+.card h3 .mid{color:var(--ink3);font-weight:500;margin:0 2px}
+.card h3 .theme{font-weight:700}
+.card .desc{font-size:14.5px;color:var(--ink2);margin:0 0 12px;flex:1;line-height:1.55}
+.open{
+  display:block;text-align:center;background:var(--pri);color:#fff;
+  border-radius:9px;padding:8px 0;font-size:16px;font-weight:700;letter-spacing:3px;
+}
+.open:hover{background:var(--pri2)}
+.open:active{transform:translateY(1px)}
+
+/* 上新 区 */
+.block-sub{font-size:14px;color:var(--ink2);margin:0 0 10px;line-height:1.65}
+.upnext{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:2px 2px 0 rgba(31,58,95,.07)}
+.upnext li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.upnext li:first-child{border-top:0}
+.u-name{font-size:15.5px;font-weight:700;flex:1}
+.u-name .mid{color:var(--ink3);font-weight:500;margin:0 2px}
+.u-date{font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+.u-tag{
+  font-size:11.5px;border-radius:999px;padding:1px 8px;letter-spacing:.5px;
+  background:var(--paper2);color:var(--ink2);border:1px solid var(--line);
+}
+.u-tag.now{background:var(--red-soft);color:var(--red);border-color:#E9BDB6}
+
+/* 定制 排期 */
+.queue{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+.queue th,.queue td{padding:8px 14px;text-align:left;border-top:1px solid var(--line)}
+.queue thead th{border-top:0;background:var(--pri-soft);color:var(--pri);font-size:13px;letter-spacing:1px}
+.queue td:first-child{font-family:var(--mono);color:var(--ink)}
+.queue td:last-child{color:var(--ink2)}
+.tiny{font-size:12.5px;color:var(--ink3);margin:8px 2px 0}
+
+footer{
+  text-align:center;font-size:12.5px;color:var(--ink3);
+  padding:26px 16px calc(30px + env(safe-area-inset-bottom,0px));
+  letter-spacing:.3px;
+}
+
+@media (min-width:700px){
+  .gate{padding-top:56px}
+  .card{min-height:170px}
+}
+@media (max-width:379px){
+  .gate h1{font-size:33px;letter-spacing:2px}
+  .card h3{font-size:18px}
+  .grid,.duo{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .screen{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="preview">预览版 v0 · 未上线 · 只 看 UI · 价格 和 文案 还没 定</div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/>
+        <path d="M8 7.5h8M8 11h5"/>
+      </svg>
+      <span>可视化图书馆</span>
+    </div>
+    <div class="top-r">
+      <span class="pill" id="statePill">未解锁</span>
+      <button class="lockbtn" id="lockBtn" type="button" hidden>锁定</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 口令页（锁定态） ================= -->
+  <section id="gate" class="screen gate">
+    <div class="lockcircle" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/>
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+        <circle cx="12" cy="15.5" r="1.4" fill="#1F3A5F" stroke="none"/>
+      </svg>
+    </div>
+    <h1>可视化图书馆</h1>
+    <p class="sub">会员 · 口令入口</p>
+    <p class="hint">口令在你付款后收到的自动发货文案第 ② 行（「会员口令」那一行）。</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="pw" type="password" placeholder="输入会员口令" aria-label="会员口令" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="err" id="err" role="alert" hidden>⚠ 口令不对。再看一眼自动发货文案第 ② 行。</p>
+      <button class="btn-primary" type="submit">进入</button>
+    </form>
+    <p class="demo">预览提示：演示口令 <code>tushu2027</code>（正式版不放这一行）</p>
+  </section>
+
+  <!-- ================= 入口页（解锁态） ================= -->
+  <section id="home" class="screen" hidden>
+
+    <p class="hello">欢迎来到可视化图书馆 —— <b>6 套</b>都在下面，点开就能用。</p>
+    <h1 class="home-h1">6 套 · 3 类 · 每一套都有自己的入口</h1>
+
+    <h2 class="cat-h">国学经典</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>观道<span class="mid">·</span><span class="theme">道德经</span></h3>
+        <p class="desc">81 章认知系统</p>
+        <a class="open" href="https://jiaqing5224-ops.github.io/vx7m2k/g8c3f2a/" target="_blank" rel="noopener">打开</a>
+      </article>
+      <article class="card">
+        <h3>易枢<span class="mid">·</span><span class="theme">周易</span></h3>
+        <p class="desc">可以点、可以一层一层看</p>
+        <a class="open" href="https://jiaqing5224-ops.github.io/vx7m2k/y5d9e41/" target="_blank" rel="noopener">打开</a>
+      </article>
+      <article class="card">
+        <h3>素枢<span class="mid">·</span><span class="theme">黄帝内经</span></h3>
+        <p class="desc">162 篇能查</p>
+        <a class="open" href="https://jiaqing5224-ops.github.io/vx7m2k/s8k3m2/" target="_blank" rel="noopener">打开</a>
+      </article>
+      <article class="card">
+        <h3>风衍<span class="mid">·</span><span class="theme">诗经</span></h3>
+        <p class="desc">305 篇名物志</p>
+        <a class="open" href="https://jiaqing5224-ops.github.io/vx7m2k/f7y2n5/" target="_blank" rel="noopener">打开</a>
+      </article>
+    </div>
+
+    <div class="duo">
+      <section>
+        <h2 class="cat-h">文学</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>词枢<span class="mid">·</span><span class="theme">宋词</span></h3>
+            <p class="desc">21,050 首</p>
+            <a class="open" href="https://jiaqing5224-ops.github.io/vx7m2k/c3s7h2k/" target="_blank" rel="noopener">打开</a>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2 class="cat-h">语言学习</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>语织<span class="mid">·</span><span class="theme">英语语法</span></h3>
+            <p class="desc">16 个时态时间轴</p>
+            <a class="open" href="https://jiaqing5224-ops.github.io/vx7m2k/z7y3k5q/" target="_blank" rel="noopener">打开</a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="cat-h">上新 区</h2>
+    <p class="block-sub">下一套做好了，会先放在这里。</p>
+    <ul class="upnext">
+      <li><span class="u-name">唐音<span class="mid">·</span>唐诗</span><span class="u-date">01-03</span><span class="u-tag now">今日</span></li>
+      <li><span class="u-name">三十六计</span><span class="u-date">01-05</span><span class="u-tag">排期中</span></li>
+      <li><span class="u-name">思维模型</span><span class="u-date">01-06</span><span class="u-tag">排期中</span></li>
+      <li><span class="u-name">红楼梦</span><span class="u-date">01-07</span><span class="u-tag">排期中</span></li>
+      <li><span class="u-name">说文解字</span><span class="u-date">01-08</span><span class="u-tag">排期中</span></li>
+      <li><span class="u-name">阳明心学</span><span class="u-date">01-09</span><span class="u-tag">排期中</span></li>
+    </ul>
+
+    <h2 class="cat-h">定制 排期</h2>
+    <p class="block-sub">
+      送 1 个定制：1 本书 / 一套资料 · ≤5 万字 · 单文件网页（跟你看到的 6 套同一种东西）。<br>
+      按付款先后排队，每天 2–3 个。超出规格 → 另报。
+    </p>
+    <table class="queue">
+      <thead><tr><th>你的号</th><th>等多久</th></tr></thead>
+      <tbody>
+        <tr><td>1–3</td><td>1 天内</td></tr>
+        <tr><td>4–10</td><td>2–5 天</td></tr>
+        <tr><td>11–30</td><td>1–2 周</td></tr>
+        <tr><td>31–60</td><td>2–4 周</td></tr>
+        <tr><td>61–100</td><td>3–7 周</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny">前 100 名全卖完 → 第 100 号等到第 50 天左右。</p>
+
+  </section>
+
+</main>
+
+<footer>© 2027 JQen · 小红书 @JQen（小红书号 492493208）</footer>
+
+<script>
+(function(){
+  var KEY = 'tushu_lib_ok_v1';
+  var PASS = 'tushu2027';
+  var gate = document.getElementById('gate');
+  var home = document.getElementById('home');
+  var form = document.getElementById('gateForm');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('err');
+  var pill = document.getElementById('statePill');
+  var lockBtn = document.getElementById('lockBtn');
+
+  function show(unlocked){
+    gate.hidden = unlocked;
+    home.hidden = !unlocked;
+    pill.textContent = unlocked ? '已解锁' : '未解锁';
+    pill.className = unlocked ? 'pill on' : 'pill';
+    lockBtn.hidden = !unlocked;
+    if (unlocked) window.scrollTo(0, 0);
+  }
+  function getStored(){
+    try { return localStorage.getItem(KEY) === '1'; } catch(e){ return false; }
+  }
+  function setStored(v){
+    try { if (v) localStorage.setItem(KEY,'1'); else localStorage.removeItem(KEY); } catch(e){}
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (pw.value || '').trim().toLowerCase();
+    if (v === PASS){
+      err.hidden = true;
+      setStored(true);
+      pw.value = '';
+      show(true);
+    } else {
+      err.hidden = false;
+      pw.focus();
+      if (pw.select) pw.select();
+    }
+  });
+  pw.addEventListener('input', function(){ if(!err.hidden) err.hidden = true; });
+
+  lockBtn.addEventListener('click', function(){
+    setStored(false);
+    show(false);
+    pw.value = '';
+    err.hidden = true;
+  });
+
+  show(getStored());
+})();
+</script>
+</body>
+</html>
